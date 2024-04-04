@@ -1,1 +1,27 @@
 create database to_do
+
+-- vista
+DELIMITER //
+CREATE VIEW task_view AS
+SELECT t.nameT AS Task_Name, s.nameSt AS Status, c.nameC AS Category
+FROM task t
+JOIN statusT s ON t.id_status = s.id
+JOIN category c ON t.id_category = c.id;
+
+select * from task_view;
+
+CREATE VIEW user_view AS
+SELECT id, nameU AS Name, email AS Email, statusU AS Status, registration_date AS Registration_Date
+FROM userT;
+
+select * from user_view;
+
+CREATE VIEW user_tasks AS
+SELECT u.nameU AS User_Name, t.nameT AS Task_Name, s.nameSt AS Task_Status
+FROM userT u
+JOIN toDo td ON u.id = td.id_user
+JOIN task t ON td.id_task = t.id
+JOIN statusT s ON t.id_status = s.id;
+
+select * from user_tasks;
+// DELIMITER ;
