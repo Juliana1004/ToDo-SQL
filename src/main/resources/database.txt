@@ -2,17 +2,15 @@ create database todoDB;
 use todoDB;
 -- drop database todoDB;
 create table userT(
-id int auto_increment primary key,
-nameU varchar(100) not null,
-email varchar(100) not null,
+nameU varchar(100) unique not null,
+email varchar(100) primary key,
 passwordU varchar(32) not null,
 statusU boolean,
 registration_date date);
 
 create table userTBackUp(
-id int primary key,
 nameU varchar(100) not null,
-email varchar(100) not null,
+email varchar(100) primary key,
 passwordU varchar(32) not null,
 statusU boolean,
 registration_date date);
@@ -48,10 +46,10 @@ expiration_date date,
 creation_date date);
 
 create table toDo(
-id_user int,
+email varchar(100),
 id_task int,
-primary key (id_user, id_task),
-foreign key (id_user) references userT(id),
+primary key (email, id_task),
+foreign key (email) references userT(email),
 foreign key (id_task) references task(id)
 );
 
@@ -62,20 +60,18 @@ create trigger user_trigger_backup
     after insert on userT
     for each row
 begin
-declare id int;
 declare nameU varchar(100);
 declare email varchar(100);
 declare passwordU varchar(32);
 declare statusU boolean;
 declare registration_date date;
-set id = new.id;
 set nameU = new.nameU;
 set email = new.email;
 set passwordU = new.passwordU;
 set statusU = new.statusU;
 set registration_date = new.registration_date;
-    INSERT INTO userTBackUp (id,nameU, email, passwordU, statusU, registration_date) 
-VALUES (id,nameU, email, passwordU, statusU, registration_date);
+    INSERT INTO userTBackUp (nameU, email, passwordU, statusU, registration_date) 
+VALUES (nameU, email, passwordU, statusU, registration_date);
 end //
 // DELIMITER ;
 
@@ -185,4 +181,3 @@ INSERT INTO task (statusT, id_category, nameT, descripcion, expiration_date, cre
 VALUES ('Cancelada', 1, 'Tarea de ejemplo', 'Esta es una tarea de ejemplo', '2024-04-15', '2024-04-02');
 select * from task;
 select * from taskBackUp;
-
