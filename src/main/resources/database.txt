@@ -25,22 +25,11 @@ INSERT INTO category (nameC) VALUES ('Categoría 1');
 INSERT INTO category (nameC) VALUES ('Categoría 2');
 select * from category;
 
-
-create table statusT(
-id int auto_increment primary key,
-nameSt varchar(30));
-
-INSERT INTO statusT (nameSt) VALUES ('Pendiente');
-INSERT INTO statusT (nameSt) VALUES ('Completado');
-select * from statusT;
-
-
 create table task(
 id int auto_increment,
-id_status int,
+statusT varchar(30),
 id_category int,
-primary key(id, id_status,id_category),
-foreign key (id_status) references statusT(id),
+primary key(id, id_category),
 foreign key (id_category) references category(id),
 nameT varchar(150) not null,
 descripcion text,
@@ -49,10 +38,9 @@ creation_date date);
 
 create table taskBackUp(
 id int,
-id_status int,
+statusT varchar(30),
 id_category int,
-primary key(id, id_status,id_category),
-foreign key (id_status) references statusT(id),
+primary key(id, id_category),
 foreign key (id_category) references category(id),
 nameT varchar(150) not null,
 descripcion text,
@@ -108,7 +96,7 @@ BEGIN
     IF user_existente = 0 THEN
     SET registration_date = now();
         INSERT INTO userT (nameU, email, passwordU, statusU, registration_date) 
-        VALUES (newNameU, newEmail, passwordU, statusU, registration_date);
+        VALUES (newNameU, newEmail, MD5(passwordU), statusU, registration_date);
         SET mensaje = CONCAT('Se ha registrado correctamente');
     ELSE
         SET mensaje = CONCAT('El correo o usuario ya se encuentra registrado');
@@ -125,6 +113,9 @@ select @mensaje;
 select * from userT;
 select * from userTBackUp;
 
+
+
+
 DELIMITER //
 CREATE PROCEDURE userExist(
     IN p_nameU VARCHAR(100),
@@ -139,7 +130,7 @@ BEGIN
     SELECT COUNT(*) INTO user_existente FROM userT WHERE nameU = p_nameU;
     IF user_existente > 0 THEN
         -- Verifica si la contraseña coincide con el nombre o correo
-        SELECT COUNT(*) INTO password_correcta FROM userT WHERE nameU = p_nameU AND passwordU = p_passwordU;
+        SELECT COUNT(*) INTO password_correcta FROM userT WHERE nameU = p_nameU AND passwordU = MD5(p_passwordU);
         IF password_correcta > 0 THEN
             SET mensaje = 'Bienvenido';
         ELSE
@@ -148,7 +139,7 @@ BEGIN
     ELSE
         SELECT COUNT(*) INTO user_existente FROM userT WHERE email = p_email;
         IF user_existente > 0 THEN
-            SELECT COUNT(*) INTO password_correcta FROM userT WHERE email = p_email AND passwordU = p_passwordU;
+            SELECT COUNT(*) INTO password_correcta FROM userT WHERE email = p_email AND passwordU = MD5(p_passwordU);
             IF password_correcta > 0 THEN
                 SET mensaje = 'Bienvenido';
             ELSE
@@ -161,7 +152,7 @@ BEGIN
 END //
 DELIMITER ;
 
-call userExist('correi@example.com', 'correi@example.com', 'contraseña13', @mensaje);
+call userExist('correi@example.com', 'correi@example.com', 'contraseña123', @mensaje);
 select @mensaje;
 
 
@@ -172,25 +163,26 @@ create trigger task_trigger_backup
     for each row
 begin
 declare id int;
-declare id_status int;
+declare statusT varchar(30);
 declare id_category int;
 declare nameT varchar(150);
 declare descripcion text;
 declare expiration_date varchar(32);
 declare creation_date varchar(32);
 set id = new.id;
-set id_status = new.id_status;
+set statusT = new.statusT;
 set id_category = new.id_category;
 set nameT = new.nameT;
 set descripcion = new.descripcion;
 set expiration_date = new.expiration_date;
 set creation_date = new.creation_date;
-    INSERT INTO taskBackUp (id,id_status, id_category, nameT, descripcion, expiration_date,creation_date) 
-VALUES (id,id_status, id_category, nameT, descripcion, expiration_date,creation_date);
+    INSERT INTO taskBackUp (id,statusT, id_category, nameT, descripcion, expiration_date,creation_date) 
+VALUES (id,statusT, id_category, nameT, descripcion, expiration_date,creation_date);
 end //
 // DELIMITER ;
 
-INSERT INTO task (id_status, id_category, nameT, descripcion, expiration_date, creation_date)
-VALUES (1, 1, 'Tarea de ejemplo', 'Esta es una tarea de ejemplo', '2024-04-15', '2024-04-02');
+INSERT INTO task (statusT, id_category, nameT, descripcion, expiration_date, creation_date)
+VALUES ('Cancelada', 1, 'Tarea de ejemplo', 'Esta es una tarea de ejemplo', '2024-04-15', '2024-04-02');
 select * from task;
 select * from taskBackUp;
+
