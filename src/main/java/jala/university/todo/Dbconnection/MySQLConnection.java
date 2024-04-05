@@ -1,4 +1,4 @@
-package jala.university.dbconnection;
+package jala.university.todo.Dbconnection;
 import java.sql.Connection;
 import java.sql.DriverManager;
 

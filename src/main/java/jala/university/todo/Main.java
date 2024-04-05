@@ -1,6 +1,6 @@
-package jala.university;
+package jala.university.todo;
 
-import jala.university.dbconnection.MySQLConnection;
+import jala.university.todo.Dbconnection.MySQLConnection;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -12,8 +12,8 @@ public class Main extends Application {
     public void start(Stage Stage) {
 
         try {
-            Parent root = FXMLLoader.load(getClass().getResource("/jala/university/Views/Session.fxml"));
-            Scene scene = new Scene(root,600,400);
+            Parent root = FXMLLoader.load(getClass().getResource("/views/Session.fxml"));
+            Scene scene = new Scene(root,825,525);
             Stage.setScene(scene);
             Stage.setResizable(false);
             Stage.show();

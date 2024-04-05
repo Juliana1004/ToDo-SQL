@@ -74,7 +74,7 @@ set email = new.email;
 set passwordU = new.passwordU;
 set statusU = new.statusU;
 set registration_date = new.registration_date;
-    INSERT INTO userTBackUp (id,nameU, email, passwordU, statusU, registration_date) 
+    INSERT INTO userTBackUp (id,nameU, email, passwordU, statusU, registration_date)
 VALUES (id,nameU, email, passwordU, statusU, registration_date);
 end //
 // DELIMITER ;
@@ -95,7 +95,7 @@ BEGIN
 
     IF user_existente = 0 THEN
     SET registration_date = now();
-        INSERT INTO userT (nameU, email, passwordU, statusU, registration_date) 
+        INSERT INTO userT (nameU, email, passwordU, statusU, registration_date)
         VALUES (newNameU, newEmail, MD5(passwordU), statusU, registration_date);
         SET mensaje = CONCAT('Se ha registrado correctamente');
     ELSE
@@ -176,7 +176,7 @@ set nameT = new.nameT;
 set descripcion = new.descripcion;
 set expiration_date = new.expiration_date;
 set creation_date = new.creation_date;
-    INSERT INTO taskBackUp (id,statusT, id_category, nameT, descripcion, expiration_date,creation_date) 
+    INSERT INTO taskBackUp (id,statusT, id_category, nameT, descripcion, expiration_date,creation_date)
 VALUES (id,statusT, id_category, nameT, descripcion, expiration_date,creation_date);
 end //
 // DELIMITER ;
@@ -186,3 +186,28 @@ VALUES ('Cancelada', 1, 'Tarea de ejemplo', 'Esta es una tarea de ejemplo', '202
 select * from task;
 select * from taskBackUp;
 
+-- vista
+DELIMITER //
+CREATE VIEW task_view AS
+SELECT t.nameT AS Task_Name, s.nameSt AS Status, c.nameC AS Category
+FROM task t
+JOIN statusT s ON t.id_status = s.id
+JOIN category c ON t.id_category = c.id;
+
+select * from task_view;
+
+CREATE VIEW user_view AS
+SELECT id, nameU AS Name, email AS Email, statusU AS Status, registration_date AS Registration_Date
+FROM userT;
+
+select * from user_view;
+
+CREATE VIEW user_tasks AS
+SELECT u.nameU AS User_Name, t.nameT AS Task_Name, s.nameSt AS Task_Status
+FROM userT u
+JOIN toDo td ON u.id = td.id_user
+JOIN task t ON td.id_task = t.id
+JOIN statusT s ON t.id_status = s.id;
+
+select * from user_tasks;
+// DELIMITER ;
