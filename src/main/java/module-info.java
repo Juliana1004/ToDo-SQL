@@ -1,4 +1,4 @@
-module jala.university.todo.databaseproject {
+module jala.university.todo {
     requires javafx.graphics;
     requires javafx.fxml;
     requires javafx.controls;
@@ -7,4 +7,6 @@ module jala.university.todo.databaseproject {
 
     opens jala.university.todo to javafx.fxml;
     exports jala.university.todo;
+    exports jala.university.todo.Controllers;
+
 }
