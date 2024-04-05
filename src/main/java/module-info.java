@@ -5,6 +5,6 @@ module jala.university.todo.databaseproject {
     requires java.sql;
     requires mysql.connector.j;
 
-    opens jala.university.todo to javafx.fxml;
-    exports jala.university.todo;
+    opens jala.university to javafx.fxml;
+    exports jala.university;
 }

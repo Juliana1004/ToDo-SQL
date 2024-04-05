@@ -33,7 +33,7 @@
             <PasswordField layoutX="65.0" layoutY="148.0" />
             <ImageView fx:id="exit" fitHeight="24.0" fitWidth="22.0" layoutX="276.0" layoutY="1.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../img/close.png" />
+                  <Image url="@../../../../resources/img/close.png" />
                </image>
             </ImageView>
          </children></Pane>

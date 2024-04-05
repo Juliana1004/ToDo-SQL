@@ -27,7 +27,7 @@
                      <graphic>
                         <ImageView fitHeight="17.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../img/Today.png" />
+                              <Image url="@../../../../resources/img/Today.png" />
                            </image>
                         </ImageView>
                      </graphic>
@@ -39,7 +39,7 @@
                      <graphic>
                         <ImageView fitHeight="17.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../img/important.png" />
+                              <Image url="@../../../../resources/img/important.png" />
                            </image>
                         </ImageView>
                      </graphic>
@@ -51,7 +51,7 @@
                      <graphic>
                         <ImageView fitHeight="17.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../img/Trash.png" />
+                              <Image url="@../../../../resources/img/Trash.png" />
                            </image>
                         </ImageView>
                      </graphic>
@@ -79,17 +79,17 @@
                <children>
                   <ImageView fx:id="Exit" fitHeight="17.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../img/Exit.png" />
+                        <Image url="@../../../../resources/img/Exit.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="Minimize" fitHeight="17.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../img/Minimize.png" />
+                        <Image url="@../../../../resources/img/Minimize.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="Maximize" fitHeight="17.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../img/Maximize.png" />
+                        <Image url="@../../../../resources/img/Maximize.png" />
                      </image>
                   </ImageView>
                </children>

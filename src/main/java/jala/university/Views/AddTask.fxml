@@ -25,7 +25,7 @@
                <children>
                   <ImageView fx:id="Exit" fitHeight="17.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../img/Exit.png" />
+                        <Image url="@../../../../resources/img/Exit.png" />
                      </image>
                   </ImageView>
                </children>
