@@ -31,22 +31,22 @@
                   </Button>
                   <TextFlow layoutX="17.0" layoutY="14.0" prefHeight="44.0" prefWidth="172.0">
                      <children>
-                        <TextField prefHeight="43.0" prefWidth="171.0" promptText="Name" />
+                        <TextField fx:id="nameTextField" prefHeight="43.0" prefWidth="171.0" promptText="Name" />
                      </children>
                   </TextFlow>
                   <TextFlow layoutX="209.0" layoutY="14.0" prefHeight="44.0" prefWidth="165.0">
                      <children>
-                        <TextField prefHeight="43.0" prefWidth="169.0" promptText="Lastname" />
+                        <TextField fx:id="lastNameTextField" prefHeight="43.0" prefWidth="169.0" promptText="Lastname" />
                      </children>
                   </TextFlow>
                   <TextFlow layoutX="17.0" layoutY="71.0" prefHeight="44.0" prefWidth="360.0">
                      <children>
-                        <TextField prefHeight="43.0" prefWidth="360.0" promptText="Email" />
+                        <TextField fx:id="emailTextField" prefHeight="43.0" prefWidth="360.0" promptText="Email" />
                      </children>
                   </TextFlow>
                   <TextFlow layoutX="17.0" layoutY="128.0" prefHeight="44.0" prefWidth="361.0">
                      <children>
-                        <TextField prefHeight="43.0" prefWidth="360.0" promptText="Password" />
+                        <TextField fx:id="passwordTextField" prefHeight="43.0" prefWidth="360.0" promptText="Password" />
                      </children>
                   </TextFlow>
                   <TextFlow layoutX="17.0" layoutY="185.0" prefHeight="44.0" prefWidth="361.0">
@@ -54,7 +54,7 @@
                         <TextField prefHeight="43.0" prefWidth="360.0" promptText="Confirm your password" />
                      </children>
                   </TextFlow>
-                  <Button layoutX="18.0" layoutY="256.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="360.0" style="-fx-background-color: #007AF5;" text="Sign Up" textFill="WHITE">
+                  <Button layoutX="18.0" layoutY="256.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="360.0" style="-fx-background-color: #007AF5;" text="Sign Up" textFill="WHITE" onAction="#onSignUpButtonClick">
                      <font>
                         <Font name="Liberation Sans Bold" size="14.0" />
                      </font>

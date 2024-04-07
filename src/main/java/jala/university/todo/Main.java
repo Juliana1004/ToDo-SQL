@@ -9,12 +9,14 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.io.IOException;
+import java.sql.Connection;
 
 public class Main extends Application {
+    private static Connection connection;
 
     public static void main(String[] args) {
         MySQLConnection database = new MySQLConnection();
-        database.getConnection("to_do");
+        connection = database.getConnection("to_do");
         launch(args);
     }
 
@@ -34,7 +36,6 @@ public class Main extends Application {
     }
 
     public static void changeScene(String resource, String print, ActionEvent e) throws IOException { //Metodo para llamar una nueva interfaz.
-
         FXMLLoader loader = new FXMLLoader(Main.class.getResource(resource));
         Parent root = loader.load();
         Stage stage = (Stage) ((Node)e.getSource()).getScene().getWindow();
@@ -43,5 +44,7 @@ public class Main extends Application {
         stage.show();
         System.out.println(print);
     }
-
+    public static Connection getConnection() {
+        return connection;
+    }
 }

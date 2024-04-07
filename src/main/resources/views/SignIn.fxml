@@ -31,20 +31,20 @@
                   </Button>
                   <TextFlow layoutX="17.0" layoutY="71.0" prefHeight="44.0" prefWidth="360.0">
                      <children>
-                        <TextField prefHeight="43.0" prefWidth="360.0" promptText="Email" />
+                        <TextField fx:id="emailTextField" prefHeight="43.0" prefWidth="360.0" promptText="Email" />
                      </children>
                   </TextFlow>
                   <TextFlow layoutX="17.0" layoutY="128.0" prefHeight="44.0" prefWidth="361.0">
                      <children>
-                        <TextField prefHeight="43.0" prefWidth="360.0" promptText="Password" />
+                        <TextField fx:id="passwordTextField" prefHeight="43.0" prefWidth="360.0" promptText="Password" />
                      </children>
                   </TextFlow>
-                  <Button layoutX="17.0" layoutY="183.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="360.0" style="-fx-background-color: #007AF5;" text="Sign In" textFill="WHITE">
+                  <Button layoutX="17.0" layoutY="183.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="360.0" style="-fx-background-color: #007AF5;" text="Sign In" textFill="WHITE" onAction="#onSignInButtonClick">
                      <font>
                         <Font name="Liberation Sans Bold" size="14.0" />
                      </font>
                   </Button>
-                  <Text layoutX="80.0" layoutY="251.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Don have an account?" />
+                  <Text layoutX="80.0" layoutY="251.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Don't have an account?" />
                   <Text layoutX="138.0" layoutY="47.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sing In" textAlignment="CENTER">
                      <font>
                         <Font name="Liberation Sans Bold" size="36.0" />
