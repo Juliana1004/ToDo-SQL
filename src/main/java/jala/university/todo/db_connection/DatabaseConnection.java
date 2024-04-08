@@ -1,4 +1,4 @@
-package jala.university.todo.Dbconnection;
+package jala.university.todo.db_connection;
 
 public interface DatabaseConnection<T> {
 

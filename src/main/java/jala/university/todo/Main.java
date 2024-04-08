@@ -1,6 +1,6 @@
 package jala.university.todo;
 
-import jala.university.todo.Dbconnection.MySQLConnection;
+import jala.university.todo.db_connection.MySQLConnection;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
@@ -12,13 +12,14 @@ import java.io.IOException;
 import java.sql.Connection;
 
 public class Main extends Application {
-    private static Connection connection;
 
-    public static void main(String[] args) {
-        MySQLConnection database = new MySQLConnection();
-        connection = database.getConnection("to_do");
-        launch(args);
-    }
+//    private static Connection connection;
+//
+//    public static void main(String[] args) {
+//        MySQLConnection database = new MySQLConnection();
+//        connection = database.getConnection("to_do");
+//        launch(args);
+//    }
 
     @Override
     public void start(Stage Stage) {
@@ -44,7 +45,7 @@ public class Main extends Application {
         stage.show();
         System.out.println(print);
     }
-    public static Connection getConnection() {
-        return connection;
-    }
+//    public static Connection getConnection() {
+//        return connection;
+//    }
 }
