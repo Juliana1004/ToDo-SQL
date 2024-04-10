@@ -1,109 +1,129 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.FlowPane?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-<BorderPane fx:id="window" prefHeight="664.0" prefWidth="1000.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21">
-   <left>
-      <Pane prefHeight="664.0" prefWidth="262.0" style="-fx-background-color: E9E9E9;" BorderPane.alignment="CENTER">
+<AnchorPane prefHeight="683.0" prefWidth="976.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jala.university.todo.controllers.Dashboard">
+   <children>
+      <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #007AF5;">
          <children>
-            <VBox layoutX="59.0" layoutY="36.0" prefHeight="240.0" prefWidth="189.0" spacing="15.0">
-               <children>
-                  <Button alignment="TOP_LEFT" prefHeight="25.0" prefWidth="173.0" text="Today">
-                     <font>
-                        <Font name="System Bold" size="12.0" />
-                     </font>
-                     <graphic>
-                        <ImageView fitHeight="17.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../../../resources/img/Today.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                  </Button>
-                  <Button alignment="TOP_LEFT" prefHeight="25.0" prefWidth="173.0" text="Important">
-                     <font>
-                        <Font name="System Bold" size="12.0" />
-                     </font>
-                     <graphic>
-                        <ImageView fitHeight="17.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../../../resources/img/important.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                  </Button>
-                  <Button alignment="TOP_LEFT"  prefHeight="25.0" prefWidth="173.0" text="Trash">
-                     <font>
-                        <Font name="System Bold" size="12.0" />
-                     </font>
-                     <graphic>
-                        <ImageView fitHeight="17.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../../../resources/img/Trash.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                  </Button>
-               </children>
-               <padding>
-                  <Insets top="15.0" />
-               </padding>
-               <opaqueInsets>
-                  <Insets />
-               </opaqueInsets>
-            </VBox>
-            <ListView layoutX="31.0" layoutY="343.0" prefHeight="207.0" prefWidth="200.0" style="-fx-background-color: E9E9E9;" />
-            <Button layoutX="32.0" layoutY="570.0" prefHeight="52.0" prefWidth="59.0" style="-fx-background-color: #4DBCFF; -fx-background-radius: 10px;" text="+" textFill="WHITE">
-               <font>
-                  <Font size="24.0" />
-               </font>
-            </Button>
-         </children></Pane>
-   </left>
-   <top>
-      <Pane prefHeight="28.0" prefWidth="988.0" style="-fx-background-color: White; -fx-alignment: center;" styleClass="Top-Pane" BorderPane.alignment="CENTER">
-         <children>
-            <FlowPane hgap="5.0" layoutX="4.0" layoutY="5.0" prefHeight="17.0" prefWidth="67.0">
-               <children>
-                  <ImageView fx:id="Exit" fitHeight="17.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../../resources/img/Exit.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fx:id="Minimize" fitHeight="17.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../../resources/img/Minimize.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fx:id="Maximize" fitHeight="17.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../../resources/img/Maximize.png" />
-                     </image>
-                  </ImageView>
-               </children>
-            </FlowPane>
-            <Label contentDisplay="CENTER" layoutX="508.0" layoutY="5.0" text="Todo List">
-               <font>
-                  <Font name="Arial" size="14.0" />
-               </font>
-            </Label>
-         </children></Pane>
-   </top>
-   <center>
-      <AnchorPane>
-         <StackPane fx:id="contentArea" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+            <ImageView fitHeight="167.0" fitWidth="168.0" layoutX="14.0" layoutY="14.0">
+               <image>
+                  <Image url="@../img/Jala_University_Icon_White.png" />
+               </image>
+            </ImageView>
+         </children>
       </AnchorPane>
-   </center>
-</BorderPane>
+      <AnchorPane layoutX="754.0" layoutY="125.0" prefHeight="34.0" prefWidth="182.0" style="-fx-background-color: #007AF5;">
+         <children>
+            <Button layoutX="71.0" layoutY="1.0" mnemonicParsing="false" prefHeight="15.0" prefWidth="41.0" onAction="#addTask" style="-fx-background-color: #007AF5;">
+               <graphic>
+                  <ImageView fitHeight="24.0" fitWidth="23.0">
+                     <image>
+                        <Image url="@../img/circle-plus-solid.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
+      </AnchorPane>
+      <TextField layoutX="270.0" layoutY="125.0" prefHeight="34.0" prefWidth="467.0" />
+      <ScrollPane layoutX="231.0" layoutY="206.0" prefHeight="442.0" prefWidth="704.0">
+         <content>
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="437.0" prefWidth="703.0">
+               <children>
+                  <TableView fx:id="searchTable" prefHeight="424.0" prefWidth="688.0">
+                     <columns>
+                        <TableColumn fx:id="idC" prefWidth="166.0" text="Title" />
+                        <TableColumn fx:id="lastNameC" prefWidth="284.0" text="Description" />
+                        <TableColumn fx:id="languageC" minWidth="0.0" prefWidth="128.0" text="Start Date" />
+                        <TableColumn fx:id="hourlyRateC" prefWidth="108.0" text="Deadline" />
+                     </columns>
+                  </TableView>
+               </children>
+            </AnchorPane>
+         </content>
+      </ScrollPane>
+      <ImageView fitHeight="34.0" fitWidth="34.0" layoutX="223.0" layoutY="124.0">
+         <image>
+            <Image url="@../img/buscar.png" />
+         </image>
+      </ImageView>
+      <Text layoutX="227.0" layoutY="80.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Your assigments">
+         <font>
+            <Font name="Liberation Sans Bold" size="36.0" />
+         </font>
+      </Text>
+      <Button layoutX="845.0" layoutY="43.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="40.0" style="-fx-background-color: white;">
+         <graphic>
+            <ImageView fitHeight="41.0" fitWidth="34.0">
+               <image>
+                  <Image url="@../img/user-solid.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+      <Button layoutX="895.0" layoutY="47.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="27.0" onAction="#exitSession" style="-fx-background-color: white;">
+         <graphic>
+            <ImageView fitHeight="34.0" fitWidth="34.0">
+               <image>
+                  <Image url="@../img/cerrar-sesion.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+      <Button layoutX="78.0" layoutY="248.0" mnemonicParsing="false" style="-fx-background-color: #007AF5;">
+         <graphic>
+            <ImageView fitHeight="26.0" fitWidth="27.0">
+               <image>
+                  <Image url="@../img/house-solid.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+      <Button layoutX="78.0" layoutY="308.0" mnemonicParsing="false" style="-fx-background-color: white;">
+         <graphic>
+            <ImageView fitHeight="26.0" fitWidth="27.0">
+               <image>
+                  <Image url="@../img/star-solid.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+      <Button layoutX="78.0" layoutY="370.0" mnemonicParsing="false" style="-fx-background-color: white;">
+         <graphic>
+            <ImageView fitHeight="26.0" fitWidth="27.0">
+               <image>
+                  <Image url="@../img/calendar-day-solid.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+      <Button layoutX="78.0" layoutY="436.0" mnemonicParsing="false" style="-fx-background-color: white;">
+         <graphic>
+            <ImageView fitHeight="26.0" fitWidth="27.0">
+               <image>
+                  <Image url="@../img/contenedor-de-basura.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+      <Button layoutX="72.0" layoutY="606.0" mnemonicParsing="false" style="-fx-background-color: white;">
+         <graphic>
+            <ImageView fitHeight="34.0" fitWidth="40.0">
+               <image>
+                  <Image url="@../img/configuraciones.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+   </children>
+</AnchorPane>

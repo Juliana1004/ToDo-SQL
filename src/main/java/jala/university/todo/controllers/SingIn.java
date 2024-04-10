@@ -31,43 +31,43 @@ public class SingIn {
 
     public void onSignInButtonClick(ActionEvent actionEvent) throws SQLException, IOException {
 
-        SessionFactory sessionFactory = new Configuration().configure("hibernate.cfg.xml").
-                addAnnotatedClass(Users.class).buildSessionFactory();
-        Session session = sessionFactory.openSession();
+        connection = Main.getConnection();
+        String email = emailTextField.getText();
+        String password = passwordTextField.getText();
 
-        try {
-            session.beginTransaction();
-            Query<Users> query = session.createQuery("FROM Users WHERE email = :emailInput AND password = :passwordInput", Users.class);
-            query.setParameter("emailInput", emailTextField.getText());
-            query.setParameter("passwordInput", passwordTextField.getText());
+        String sql = "{CALL login(?, ?, ?)}";
+        CallableStatement stmt = connection.prepareCall(sql);
+        stmt.setString(1, email);
+        stmt.setString(2, password);
+        stmt.registerOutParameter(3, Types.VARCHAR);
+        stmt.executeUpdate();
+        String mensaje = stmt.getString(3);
+        signingMessage.setText(mensaje);
+        changeScene("/views/Dashboard.fxml", "Dashboard", actionEvent);
 
-            Users user = query.uniqueResult();
-
-            if (user != null) {
-                changeScene("/views/Dashboard.fxml", "Dashboard", actionEvent);
-            } else {
-                signingMessage.setText("User not registered");
-            }
-
-            session.getTransaction().commit();
-            session.close();
-
-        } catch (Exception e){
-            e.getMessage();
-        }
-//        connection = Main.getConnection();
-//        String email = emailTextField.getText();
-//        String password = passwordTextField.getText();
+//        SessionFactory sessionFactory = new Configuration().configure("hibernate.cfg.xml").
+//                addAnnotatedClass(Users.class).buildSessionFactory();
+//        Session session = sessionFactory.openSession();
 //
-//        String sql = "{CALL login(?, ?, ?)}";
-//        CallableStatement stmt = connection.prepareCall(sql);
-//        stmt.setString(1, email);
-//        stmt.setString(2, password);
-//        stmt.registerOutParameter(3, Types.VARCHAR);
-//        stmt.executeUpdate();
-//        String mensaje = stmt.getString(3);
-//        System.out.println("Mensaje: " + mensaje);
-
-
+//        try {
+//            session.beginTransaction();
+//            Query<Users> query = session.createQuery("FROM Users WHERE email = :emailInput AND password = :passwordInput", Users.class);
+//            query.setParameter("emailInput", emailTextField.getText());
+//            query.setParameter("passwordInput", passwordTextField.getText());
+//
+//            Users user = query.uniqueResult();
+//
+//            if (user != null) {
+//                changeScene("/views/Dashboard.fxml", "Dashboard", actionEvent);
+//            } else {
+//                signingMessage.setText("User not registered");
+//            }
+//
+//            session.getTransaction().commit();
+//            session.close();
+//
+//        } catch (Exception e){
+//            e.getMessage();
+//        }
     }
 }
