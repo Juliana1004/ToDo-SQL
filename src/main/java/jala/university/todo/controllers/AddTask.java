@@ -26,7 +26,7 @@ public class AddTask {
 
     @FXML
     private void onAddTaskButtonClick() throws SQLException {
-        if (DetailsArea.getText().isEmpty() || Description.getText().isEmpty() || Deadline.getValue() == null) {
+        if (DetailsArea.getText().isEmpty() || Deadline.getValue() == null) {
             System.out.println("Error");
         } else {
             addTaskDataBase();
@@ -49,6 +49,9 @@ public class AddTask {
 
     public void addTaskDataBase() throws SQLException {
         String name = DetailsArea.getText();
+        if (Description.getText().isEmpty()) {
+            Description.setText(" ");
+        }
         String description = Description.getText();
         String deadline = Deadline.getValue().toString();
         String category = categoriesComboBox.getSelectionModel().getSelectedItem();

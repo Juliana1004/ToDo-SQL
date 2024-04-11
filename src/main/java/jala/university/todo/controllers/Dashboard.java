@@ -53,7 +53,7 @@ public class Dashboard implements Initializable{
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         try {
-            PreparedStatement statement = connection.prepareStatement("SELECT * FROM task");
+            PreparedStatement statement = connection.prepareStatement("SELECT nameT,descripcion,expiration_date,creation_date FROM task");
             ResultSet resultSet = statement.executeQuery();
             while (resultSet.next()) {
                 String nameT = resultSet.getString("nameT");
