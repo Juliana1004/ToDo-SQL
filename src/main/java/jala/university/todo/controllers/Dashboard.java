@@ -3,17 +3,16 @@ package jala.university.todo.controllers;
 import jala.university.todo.tables.Task;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import org.hibernate.mapping.Map;
-import org.hibernate.mapping.Property;
-import org.hibernate.mapping.Table;
+
 
 import java.io.IOException;
 import java.net.URL;
@@ -21,7 +20,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.List;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -41,6 +39,8 @@ public class Dashboard implements Initializable{
     private TableColumn<Task,String> hourlyRateC;
     @FXML
     private TableView<Task> searchTable;
+    @FXML
+    private TextField searchBar;
     ObservableList<Task> tasksObservableList = FXCollections.observableArrayList();
 
     public void exitSession(ActionEvent e) throws IOException {
@@ -68,7 +68,27 @@ public class Dashboard implements Initializable{
             languageC.setCellValueFactory(new PropertyValueFactory<>("creation_date"));
             hourlyRateC.setCellValueFactory(new PropertyValueFactory<>("expiration_date"));
             searchTable.setItems(tasksObservableList);
-        } catch (SQLException ex) {
+
+            FilteredList<Task> filteredList = new FilteredList<>(tasksObservableList, b -> true);
+            searchBar.textProperty().addListener((observable, oldValue, newValue) -> {
+                filteredList.setPredicate(task -> {
+                    if (newValue == null || newValue.trim().isEmpty()) {
+                        return true; // Mostrar todos
+                    }
+
+                    String searchKeyword = newValue.trim().toLowerCase();
+
+                    return task.getNameT().toLowerCase().contains(searchKeyword)
+                            || task.getDescription().toLowerCase().contains(searchKeyword)
+                            || task.getCreation_date().toLowerCase().contains(searchKeyword)
+                            || task.getExpiration_date().toLowerCase().contains(searchKeyword);
+                });
+            });
+            
+            SortedList<Task> sortedList = new SortedList<>(filteredList);
+            sortedList.comparatorProperty().bind(searchTable.comparatorProperty());
+            searchTable.setItems(sortedList);
+        }catch (SQLException ex) {
             Logger.getLogger(Dashboard.class.getName()).log(Level.SEVERE, null, ex);
             ex.printStackTrace();
             System.out.println("Fallo en la base de datos-Tabla tasks");

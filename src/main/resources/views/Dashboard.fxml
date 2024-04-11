@@ -35,7 +35,7 @@
             </Button>
          </children>
       </AnchorPane>
-      <TextField layoutX="270.0" layoutY="125.0" prefHeight="34.0" prefWidth="467.0" />
+      <TextField fx:id="searchBar" layoutX="270.0" layoutY="125.0" prefHeight="34.0" prefWidth="467.0" />
       <ScrollPane layoutX="231.0" layoutY="206.0" prefHeight="442.0" prefWidth="704.0">
          <content>
             <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="437.0" prefWidth="703.0">
@@ -57,7 +57,7 @@
             <Image url="@../img/buscar.png" />
          </image>
       </ImageView>
-      <Text layoutX="227.0" layoutY="80.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Your assigments">
+      <Text layoutX="227.0" layoutY="80.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Your assignments">
          <font>
             <Font name="Liberation Sans Bold" size="36.0" />
          </font>
