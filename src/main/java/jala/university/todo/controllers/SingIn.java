@@ -30,7 +30,6 @@ public class SingIn {
     }
 
     public void onSignInButtonClick(ActionEvent actionEvent) throws SQLException, IOException {
-
         connection = Main.getConnection();
         String email = emailTextField.getText();
         String password = passwordTextField.getText();
@@ -43,7 +42,9 @@ public class SingIn {
         stmt.executeUpdate();
         String mensaje = stmt.getString(3);
         signingMessage.setText(mensaje);
-        changeScene("/views/Dashboard.fxml", "Dashboard", actionEvent);
+        if (mensaje.equals("Bienvenido")) {
+            intoApp(actionEvent);
+        }
 
 //        SessionFactory sessionFactory = new Configuration().configure("hibernate.cfg.xml").
 //                addAnnotatedClass(Users.class).buildSessionFactory();
@@ -69,5 +70,9 @@ public class SingIn {
 //        } catch (Exception e){
 //            e.getMessage();
 //        }
+    }
+
+    public static void intoApp(ActionEvent event) throws IOException {
+        changeScene("/views/Dashboard.fxml", "Dashboard", event);
     }
 }
