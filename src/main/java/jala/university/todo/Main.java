@@ -23,7 +23,6 @@ public class Main extends Application {
 
     @Override
     public void start(Stage Stage) {
-
         try {
             Parent root = FXMLLoader.load(getClass().getResource("/views/SignUp.fxml"));
             Scene scene = new Scene(root,825,525);

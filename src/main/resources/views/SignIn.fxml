@@ -11,7 +11,7 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.text.TextFlow?>
 
-<AnchorPane prefHeight="508.0" prefWidth="835.0" style="-fx-border-color: black; -fx-border-style: solid; -fx-border-width: 2; -fx-background-color: #F2F2F2;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jala.university.todo.controllers.SingIn">
+<AnchorPane prefHeight="508.0" prefWidth="835.0" style="-fx-border-color: black; -fx-border-style: solid; -fx-border-width: 2; -fx-background-color: #F2F2F2;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jala.university.todo.controllers.SignIn">
    <children>
       <AnchorPane layoutX="12.0" layoutY="11.0" prefHeight="503.0" prefWidth="350.0" style="-fx-background-color: #007AF5;">
          <children>
@@ -47,7 +47,7 @@
                      </font>
                   </Button>
                   <Text layoutX="90.0" layoutY="266.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Don't have an account?" />
-                  <Text layoutX="138.0" layoutY="47.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sing In" textAlignment="CENTER">
+                  <Text layoutX="138.0" layoutY="47.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sign In" textAlignment="CENTER">
                      <font>
                         <Font name="Liberation Sans Bold" size="36.0" />
                      </font>
