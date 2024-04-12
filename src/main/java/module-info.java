@@ -9,9 +9,9 @@ module jala.university.todo {
     requires java.naming;
 
     opens  jala.university.todo to org.hibernate.orm.core;
-    opens jala.university.todo.Controllers to javafx.fxml;
+    opens jala.university.todo.controllers to javafx.fxml;
     exports jala.university.todo;
-    exports jala.university.todo.Controllers;
+    exports jala.university.todo.controllers;
     exports jala.university.todo.tables;
     opens jala.university.todo.tables to org.hibernate.orm.core;
 

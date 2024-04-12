@@ -5,7 +5,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.control.PasswordField?>
-<AnchorPane stylesheets="@../styles/SignUp.css" styleClass="root" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="jala.university.todo.Controllers.SingUp">
+<AnchorPane stylesheets="@../styles/SignUp.css" styleClass="root" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="jala.university.todo.controllers.SingUp">
    <AnchorPane styleClass="leftPane">
       <ImageView fitHeight="118.0" fitWidth="274.0" layoutX="53.0" layoutY="178.0" pickOnBounds="true" preserveRatio="true">
          <Image url="@../img/jala-to-do-white.png"/>

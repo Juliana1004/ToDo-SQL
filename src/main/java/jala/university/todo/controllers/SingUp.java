@@ -1,4 +1,4 @@
-package jala.university.todo.Controllers;
+package jala.university.todo.controllers;
 
 import jala.university.todo.Main;
 import jala.university.todo.tables.Users;
