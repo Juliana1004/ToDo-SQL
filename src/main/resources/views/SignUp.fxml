@@ -14,14 +14,14 @@
    <AnchorPane layoutX="405.0" styleClass="rightPane">
       <Text styleClass="titleText" layoutX="125.0" layoutY="80.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sing Up" textAlignment="CENTER" />
       <AnchorPane layoutY="115.0">
-         <TextField styleClass="textField" layoutX="17.0" layoutY="14.0" prefHeight="43.0" prefWidth="171.0" promptText="Name" />
-         <TextField styleClass="textField" layoutX="209.0" layoutY="14.0" prefHeight="43.0" prefWidth="169.0" promptText="Lastname" />
-         <TextField styleClass="textField" layoutX="17.0" layoutY="71.0" prefHeight="43.0" prefWidth="360.0" promptText="Email" />
-         <PasswordField styleClass="passField" layoutX="17.0" layoutY="128.0" prefHeight="43.0" prefWidth="360.0" promptText="Password" />
+         <TextField styleClass="textField" layoutX="17.0" layoutY="14.0" prefHeight="43.0" prefWidth="171.0" promptText="Name" fx:id="nameTextField" />
+         <TextField styleClass="textField" layoutX="209.0" layoutY="14.0" prefHeight="43.0" prefWidth="169.0" promptText="Lastname" fx:id="lastNameTextField" />
+         <TextField styleClass="textField" layoutX="17.0" layoutY="71.0" prefHeight="43.0" prefWidth="360.0" promptText="Email" fx:id="emailTextField" />
+         <PasswordField styleClass="passField" layoutX="17.0" layoutY="128.0" prefHeight="43.0" prefWidth="360.0" promptText="Password" fx:id="passwordTextField"/>
          <PasswordField styleClass="passField" layoutX="17.0" layoutY="185.0" prefHeight="43.0" prefWidth="360.0" promptText="Confirm your password" />
-         <Button styleClass="signUpButton" layoutX="18.0" layoutY="256.0" prefHeight="40.0" prefWidth="360.0" text="Sign Up" />
+         <Button styleClass="signUpButton" layoutX="18.0" layoutY="256.0" prefHeight="40.0" prefWidth="360.0" text="Sign Up" mnemonicParsing="false" onAction="#onSignUpButtonClick" />
          <Text id="textOr" layoutX="161.0" layoutY="320.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Or" />
-         <Button id="btSingIn" layoutX="177.0" layoutY="303.0" onAction="#signIn" styleClass="signInButton" text="Sign In" />
+         <Button id="btSingIn" layoutX="177.0" layoutY="303.0" onAction="#signIn" styleClass="signInButton" text="Sign In" mnemonicParsing="false" />
       </AnchorPane>
    </AnchorPane>
 </AnchorPane>
