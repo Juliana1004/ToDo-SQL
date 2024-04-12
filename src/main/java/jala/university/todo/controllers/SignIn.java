@@ -1,4 +1,4 @@
-package jala.university.todo.controllers;
+package jala.university.todo.Controllers;
 
 import jala.university.todo.Main;
 import javafx.event.ActionEvent;
@@ -77,7 +77,7 @@ public class SignIn {
     // Método para verificar si el usuario está bloqueado temporalmente
     private boolean isUserLockedOut() {
         long currentTime = System.currentTimeMillis();
-        return loginAttempts >= 3MAX_LOGIN_ATTEMPTS && (currentTime - lastLoginAttemptTime) < LOCKOUT_DURATION;
+        return loginAttempts >= MAX_LOGIN_ATTEMPTS && (currentTime - lastLoginAttemptTime) < LOCKOUT_DURATION;
     }
 
     // Método para registrar un intento fallido de inicio de sesión

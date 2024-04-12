@@ -1,4 +1,4 @@
-package jala.university.todo.controllers;
+package jala.university.todo.Controllers;
 
 import jala.university.todo.Main;
 import javafx.collections.FXCollections;
