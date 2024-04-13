@@ -28,7 +28,7 @@
                <graphic>
                   <ImageView fitHeight="24.0" fitWidth="23.0">
                      <image>
-                        <Image url="@../img/icons/circle-plus-solid.svg" />
+                        <Image url="@../img/icons/circle-plus-solid.png" />
                      </image>
                   </ImageView>
                </graphic>
@@ -54,7 +54,7 @@
       </ScrollPane>
       <ImageView fitHeight="34.0" fitWidth="34.0" layoutX="223.0" layoutY="124.0">
          <image>
-            <Image url="@../img/icons/magnifying-glass-solid.svg" />
+            <Image url="@../img/icons/magnifying-glass-solid.png" />
          </image>
       </ImageView>
       <Text layoutX="227.0" layoutY="80.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Your assignments">
@@ -66,7 +66,7 @@
          <graphic>
             <ImageView fitHeight="41.0" fitWidth="34.0">
                <image>
-                  <Image url="@../img/icons/user-solid.svg" />
+                  <Image url="@../img/icons/user-solid.png" />
                </image>
             </ImageView>
          </graphic>
@@ -75,7 +75,7 @@
          <graphic>
             <ImageView fitHeight="34.0" fitWidth="34.0">
                <image>
-                  <Image url="@../img/icons/right-from-bracket-solid.svg" />
+                  <Image url="@../img/icons/right-from-bracket-solid.png" />
                </image>
             </ImageView>
          </graphic>
@@ -84,7 +84,7 @@
          <graphic>
             <ImageView fitHeight="26.0" fitWidth="27.0">
                <image>
-                  <Image url="@../img/icons/house-solid.svg" />
+                  <Image url="@../img/icons/house-solid.png" />
                </image>
             </ImageView>
          </graphic>
@@ -93,7 +93,7 @@
          <graphic>
             <ImageView fitHeight="26.0" fitWidth="27.0">
                <image>
-                  <Image url="@../img/icons/star-solid.svg" />
+                  <Image url="@../img/icons/star-solid.png" />
                </image>
             </ImageView>
          </graphic>
@@ -102,7 +102,7 @@
          <graphic>
             <ImageView fitHeight="26.0" fitWidth="27.0">
                <image>
-                  <Image url="@../img/icons/calendar-day-solid.svg" />
+                  <Image url="@../img/icons/calendar-day-solid.png" />
                </image>
             </ImageView>
          </graphic>
@@ -111,7 +111,7 @@
          <graphic>
             <ImageView fitHeight="26.0" fitWidth="27.0">
                <image>
-                  <Image url="@../img/icons/trash-solid.svg" />
+                  <Image url="@../img/icons/trash-solid.png" />
                </image>
             </ImageView>
          </graphic>
@@ -120,7 +120,7 @@
          <graphic>
             <ImageView fitHeight="34.0" fitWidth="40.0">
                <image>
-                  <Image url="@../img/icons/gear-solid.svg" />
+                  <Image url="@../img/icons/gear-solid.png" />
                </image>
             </ImageView>
          </graphic>

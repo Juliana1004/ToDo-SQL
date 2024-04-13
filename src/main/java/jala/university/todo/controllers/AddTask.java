@@ -65,13 +65,14 @@ public class AddTask {
         } else {
             categoryId = 0;
         }
-        String sql = "{CALL add_task(?,?,?,?,?)}";
+        String sql = "{CALL add_task(?,?,?,?,?,?)}";
         CallableStatement stmt = connection.prepareCall(sql);
         stmt.setString(1, status);
         stmt.setString(2, String.valueOf(categoryId));
         stmt.setString(3, description);
         stmt.setString(4, name);
         stmt.setString(5, deadline);
+        stmt.setString(6, SignIn.idUser);
         stmt.executeUpdate();
     }
     public void exitSession(ActionEvent e) throws IOException {

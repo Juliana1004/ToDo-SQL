@@ -33,7 +33,7 @@
                <graphic>
                   <ImageView fitHeight="25.0" fitWidth="24.0">
                      <image>
-                        <Image url="@../img/icons/ban-solid.svg" />
+                        <Image url="@../img/icons/ban-solid.png" />
                      </image>
                   </ImageView>
                </graphic>
@@ -42,7 +42,7 @@
                <graphic>
                   <ImageView fitHeight="25.0" fitWidth="22.0">
                      <image>
-                        <Image url="@../img/icons/check-solid.svg" />
+                        <Image url="@../img/icons/check-solid.png" />
                      </image>
                   </ImageView>
                </graphic>

@@ -2,6 +2,7 @@ package jala.university.todo.controllers;
 
 import jala.university.todo.Main;
 import jala.university.todo.tables.Users;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -21,7 +22,7 @@ import static jala.university.todo.Main.changeScene;
 
 public class SingUp {
 
-    private static Connection connection;
+    private static Connection connection = Main.getConnection();
     int valid = 0;
     @FXML
     private TextField nameTextField, emailTextField, lastNameTextField;
@@ -35,8 +36,11 @@ public class SingUp {
     }
 
     public void onSignUpButtonClick() throws SQLException {
+        if (connection == null) {
+            System.out.println("La conexión es nula. Verifica la inicialización.");
+            return;
+        }
         boolean userValid = valid <= 4;
-        connection = Main.getConnection();
         String name = nameTextField.getText();
         String lastName = lastNameTextField.getText();
         String email = emailTextField.getText();
@@ -53,32 +57,13 @@ public class SingUp {
             stmt.registerOutParameter(6, Types.VARCHAR); // Parámetro de salida
             stmt.executeUpdate();
             String mensaje = stmt.getString(6);
-            signupMessage.setText(mensaje);// Traer el de salida después de la ejecución
+            Platform.runLater(() -> {
+                signupMessage.setText(mensaje);
+            });
         }catch (Exception e){
-            e.printStackTrace();
             System.out.println("Error y revisar");
+            e.printStackTrace();
         }
-
-
     }
-
-
-//        SessionFactory sessionFactory = new Configuration().configure("hibernate.cfg.xml").
-//                addAnnotatedClass(Users.class).buildSessionFactory();
-//        Session session = sessionFactory.openSession();
-//
-//            try {
-//                Users user = new Users(emailTextField.getText(), nameTextField.getText(), lastNameTextField.getText(), passwordTextField.getText());
-//                session.beginTransaction();
-//                session.persist(user);
-//                session.getTransaction().commit();
-//                session.close();
-//                signupMessage.setText("Account successfully created");
-//
-//            } catch (Exception e){
-//                e.getMessage();
-//            }
-//
-//        }
-    }
+}
 

@@ -11,16 +11,14 @@ import org.hibernate.cfg.Configuration;
 import org.hibernate.query.Query;
 
 import java.io.IOException;
-import java.sql.CallableStatement;
-import java.sql.Connection;
-import java.sql.SQLException;
-import java.sql.Types;
+import java.sql.*;
 import java.util.concurrent.TimeUnit;
 
 import static jala.university.todo.Main.changeScene;
 
 public class SignIn {
     // Declaración de variables estáticas para la conexión y el control de intentos de inicio de sesión
+    public static String idUser;
     private static Connection connection;
     private int loginAttempts = 0;
     private long lastLoginAttemptTime = 0;
@@ -49,6 +47,7 @@ public class SignIn {
             signingMessage.setText("Su cuenta está bloqueada temporalmente. Intente nuevamente en 2 horas.");
             return;
         }
+        idUser = email;
 
         // Verificar las credenciales del usuario llamando al procedimiento almacenado 'login'
         String sql = "{CALL login(?, ?, ?)}";
@@ -97,35 +96,3 @@ public class SignIn {
         lastLoginAttemptTime = 0;
     }
 }
-
-
-
-
-
-
-
-
-// SessionFactory sessionFactory = new Configuration().configure("hibernate.cfg.xml").
-//                addAnnotatedClass(Users.class).buildSessionFactory();
-//        Session session = sessionFactory.openSession();
-//
-//        try {
-//            session.beginTransaction();
-//            Query<Users> query = session.createQuery("FROM Users WHERE email = :emailInput AND password = :passwordInput", Users.class);
-//            query.setParameter("emailInput", emailTextField.getText());
-//            query.setParameter("passwordInput", passwordTextField.getText());
-//
-//            Users user = query.uniqueResult();
-//
-//            if (user != null) {
-//                changeScene("/views/Dashboard.fxml", "Dashboard", actionEvent);
-//            } else {
-//                signingMessage.setText("User not registered");
-//            }
-//
-//            session.getTransaction().commit();
-//            session.close();
-//
-//        } catch (Exception e){
-//            e.getMessage();
-//        }
