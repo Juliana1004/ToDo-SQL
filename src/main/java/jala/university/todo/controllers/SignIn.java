@@ -63,7 +63,7 @@ public class SignIn {
             intoApp(actionEvent); // Cambiar a la vista del panel de control
             resetLoginAttempts(); // Restablecer el contador de intentos de inicio de sesión
         } else {
-            signingMessage.setText("Credenciales inválidas. Por favor, inténtelo de nuevo.");
+            signingMessage.setText("Credenciales inválidas.");
             recordFailedLoginAttempt(); // Registrar el intento de inicio de sesión fallido
         }
     }

@@ -30,13 +30,7 @@ import static jala.university.todo.Main.getConnection;
 public class Dashboard implements Initializable{
     private static Connection connection = getConnection();
     @FXML
-    private TableColumn<Task,String> idC;
-    @FXML
-    private TableColumn<Task,String> lastNameC;
-    @FXML
-    private TableColumn<Task,String> languageC;
-    @FXML
-    private TableColumn<Task,String> hourlyRateC;
+    private TableColumn<Task,String> titleC, descriptionC, categoryC, statusC, creationC, deadC;
     @FXML
     private TableView<Task> searchTable;
     @FXML
@@ -49,26 +43,36 @@ public class Dashboard implements Initializable{
     public void addTask(ActionEvent e) throws IOException {
         changeScene("/views/Task.fxml", "Add task", e);
     }
+    public void importantTask(ActionEvent e) throws IOException {
+        changeScene("/views/ImportantTask.fxml", "Important task", e);
+    }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        try {String query = "SELECT t.nameT, t.descripcion, t.expiration_date, t.creation_date FROM task t \n" +
-                "JOIN ToDo td ON t.id = td.id_task WHERE td.email = ?";
+        try {String query = "SELECT t.nameT, t.descripcion, c.nameC AS category_name, t.statusT, t.expiration_date, t.creation_date " +
+                "FROM task t " +
+                "JOIN ToDo td ON t.id = td.id_task " +
+                "JOIN category c ON t.id_category = c.id " +
+                "WHERE td.email = ?";
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setString(1, SignIn.idUser);
             ResultSet resultSet = statement.executeQuery();
             while (resultSet.next()) {
                 String nameT = resultSet.getString("nameT");
                 String description = resultSet.getString("descripcion");
+                String category = resultSet.getString("category_name");
+                String status = resultSet.getString("statusT");
                 String expiration_date = resultSet.getString("expiration_date");
                 String creation_date = resultSet.getString("creation_date");
                 //Populate table
-                tasksObservableList.add(new Task(nameT, description, expiration_date, creation_date));
+                tasksObservableList.add(new Task(nameT, description, category, status, expiration_date, creation_date));
             }
-            idC.setCellValueFactory(new PropertyValueFactory<>("nameT"));
-            lastNameC.setCellValueFactory(new PropertyValueFactory<>("description"));
-            languageC.setCellValueFactory(new PropertyValueFactory<>("creation_date"));
-            hourlyRateC.setCellValueFactory(new PropertyValueFactory<>("expiration_date"));
+            titleC.setCellValueFactory(new PropertyValueFactory<>("nameT"));
+            descriptionC.setCellValueFactory(new PropertyValueFactory<>("description"));
+            categoryC.setCellValueFactory(new PropertyValueFactory<>("category"));
+            statusC.setCellValueFactory(new PropertyValueFactory<>("status"));
+            creationC.setCellValueFactory(new PropertyValueFactory<>("creation_date"));
+            deadC.setCellValueFactory(new PropertyValueFactory<>("expiration_date"));
             searchTable.setItems(tasksObservableList);
 
             FilteredList<Task> filteredList = new FilteredList<>(tasksObservableList, b -> true);
@@ -82,6 +86,8 @@ public class Dashboard implements Initializable{
 
                     return task.getNameT().toLowerCase().contains(searchKeyword)
                             || task.getDescription().toLowerCase().contains(searchKeyword)
+                            || task.getCategory().toLowerCase().contains(searchKeyword)
+                            || task.getStatus().toLowerCase().contains(searchKeyword)
                             || task.getCreation_date().toLowerCase().contains(searchKeyword)
                             || task.getExpiration_date().toLowerCase().contains(searchKeyword);
                 });

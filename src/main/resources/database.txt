@@ -1,6 +1,6 @@
 create database to_do;
 use to_do;
--- drop database to_do;
+
 create table userT(
 email varchar(100) primary key,
 nameU varchar(200),
@@ -8,6 +8,7 @@ lastnameU varchar(200),
 passwordU varchar(32) not null,
 statusU boolean default (true),
 registration_date date);
+select * from userT;
 
 create table userTBackUp(
 email varchar(100) primary key,
@@ -37,6 +38,7 @@ nameT varchar(150) not null,
 descripcion text,
 expiration_date date,
 creation_date date);
+select * from task;
 
 create table taskBackUp (
 backup_id int auto_increment primary key,
@@ -56,6 +58,7 @@ primary key (email, id_task),
 foreign key (email) references userT(email),
 foreign key (id_task) references task(id)
 );
+select * from userT;
 
 
 -- TRIGGERS Y PROCEDIMIENTOS PARA EL USUARIO
@@ -105,9 +108,9 @@ BEGIN
         SET registration_date = NOW();
         INSERT INTO userT (email, nameU, lastnameU, passwordU, statusU, registration_date)
         VALUES (newEmail, newNameU, newLastnameU, MD5(passwordU), statusU, registration_date);
-        SET mensaje = 'Se ha registrado correctamente';
+        SET mensaje = 'Registrado correctamente';
     ELSE
-        SET mensaje = 'El correo o usuario ya se encuentra registrado';
+        SET mensaje = 'El correo ya esta registrado';
     END IF;
 END //
 DELIMITER ;
@@ -188,30 +191,21 @@ BEGIN
     END IF;
 END //
 DELIMITER ;
-DELIMITER //
 
+DELIMITER //
 CREATE PROCEDURE add_task(
     IN p_statusT VARCHAR(30),
     IN p_category INT,
     IN p_nameT VARCHAR(150),
     IN p_descripcion TEXT,
-    IN p_expiration DATE
+    IN p_expiration DATE,
+    IN email VARCHAR(100)
 )
 BEGIN
-    DECLARE p_creation DATE;
-    SET p_creation = NOW();
-
+    DECLARE id_task INT;
     INSERT INTO task (statusT, id_category, nameT, descripcion, expiration_date, creation_date)
-    VALUES (p_statusT, p_category, p_nameT, p_descripcion, p_expiration, p_creation);
+    VALUES (p_statusT, p_category, p_nameT, p_descripcion, p_expiration, NOW());
+    SET id_task = LAST_INSERT_ID();
+    INSERT INTO ToDo (email, id_task) VALUES (email, id_task);
 END //
 DELIMITER ;
-
-
-call add_task('Cancelada', 1, 'Tarea de ejemplo', 'Esta es una tarea de ejemplo', '2024-04-15');
-call add_task('Pendiente', 3, 'Tarea de ejemplo2', 'Esta es una tarea de ejemplo2', '2024-04-15');
-select * from task;
-select * from taskBackUp;
-delete from task where id=2;
-select * from task;
-select * from taskBackUp;
-call moveTaskFromBackup(1);

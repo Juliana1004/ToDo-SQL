@@ -13,9 +13,9 @@
 
 <AnchorPane prefHeight="683.0" prefWidth="976.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jala.university.todo.controllers.Dashboard">
    <children>
-      <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #007AF5;">
+      <AnchorPane layoutX="6.0" layoutY="6.0" prefHeight="194.0" prefWidth="194.0" style="-fx-background-color: #007AF5;">
          <children>
-            <ImageView fitHeight="167.0" fitWidth="168.0" layoutX="14.0" layoutY="14.0">
+            <ImageView fitHeight="167.0" fitWidth="168.0" layoutX="13.0" layoutY="14.0">
                <image>
                   <Image url="@../img/jala-icon-white.png" />
                </image>
@@ -24,7 +24,7 @@
       </AnchorPane>
       <AnchorPane layoutX="754.0" layoutY="125.0" prefHeight="34.0" prefWidth="182.0" style="-fx-background-color: #007AF5;">
          <children>
-            <Button layoutX="71.0" layoutY="1.0" mnemonicParsing="false" prefHeight="15.0" prefWidth="41.0" onAction="#addTask" style="-fx-background-color: #007AF5;">
+            <Button layoutX="71.0" layoutY="1.0" mnemonicParsing="false" onAction="#addTask" prefHeight="15.0" prefWidth="41.0" style="-fx-background-color: #007AF5;">
                <graphic>
                   <ImageView fitHeight="24.0" fitWidth="23.0">
                      <image>
@@ -42,10 +42,12 @@
                <children>
                   <TableView fx:id="searchTable" prefHeight="424.0" prefWidth="688.0">
                      <columns>
-                        <TableColumn fx:id="idC" prefWidth="166.0" text="Title" />
-                        <TableColumn fx:id="lastNameC" prefWidth="284.0" text="Description" />
-                        <TableColumn fx:id="languageC" minWidth="0.0" prefWidth="128.0" text="Start Date" />
-                        <TableColumn fx:id="hourlyRateC" prefWidth="108.0" text="Deadline" />
+                        <TableColumn fx:id="titleC" prefWidth="109.0" text="Title" />
+                        <TableColumn fx:id="descriptionC" prefWidth="266.0" text="Description" />
+                        <TableColumn fx:id="categoryC" prefWidth="98.0" text="Category" />
+                        <TableColumn fx:id="statusC" prefWidth="100.0" text="Status" />
+                        <TableColumn fx:id="creationC" minWidth="0.0" prefWidth="138.0" text="Start Date" />
+                        <TableColumn fx:id="deadC" prefWidth="125.0" text="Deadline" />
                      </columns>
                   </TableView>
                </children>
@@ -71,7 +73,7 @@
             </ImageView>
          </graphic>
       </Button>
-      <Button layoutX="895.0" layoutY="47.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="27.0" onAction="#exitSession" style="-fx-background-color: white;">
+      <Button layoutX="895.0" layoutY="47.0" mnemonicParsing="false" onAction="#exitSession" prefHeight="42.0" prefWidth="27.0" style="-fx-background-color: white;">
          <graphic>
             <ImageView fitHeight="34.0" fitWidth="34.0">
                <image>
@@ -80,27 +82,27 @@
             </ImageView>
          </graphic>
       </Button>
-      <Button layoutX="78.0" layoutY="248.0" mnemonicParsing="false" style="-fx-background-color: #007AF5;">
+      <Button layoutX="78.0" layoutY="248.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="50.0" style="-fx-background-color: #007AF5;">
          <graphic>
-            <ImageView fitHeight="26.0" fitWidth="27.0">
+            <ImageView fitHeight="32.0" fitWidth="34.0">
                <image>
                   <Image url="@../img/icons/house-solid.png" />
                </image>
             </ImageView>
          </graphic>
       </Button>
-      <Button layoutX="78.0" layoutY="308.0" mnemonicParsing="false" style="-fx-background-color: white;">
+      <Button layoutX="78.0" layoutY="308.0" mnemonicParsing="false" onAction="#importantTask" prefHeight="49.0" prefWidth="47.0" style="-fx-background-color: white;">
          <graphic>
-            <ImageView fitHeight="26.0" fitWidth="27.0">
+            <ImageView fitHeight="34.0" fitWidth="41.0">
                <image>
                   <Image url="@../img/icons/star-solid.png" />
                </image>
             </ImageView>
          </graphic>
       </Button>
-      <Button layoutX="78.0" layoutY="370.0" mnemonicParsing="false" style="-fx-background-color: white;">
+      <Button layoutX="78.0" layoutY="370.0" mnemonicParsing="false" prefHeight="49.0" prefWidth="47.0" style="-fx-background-color: white;">
          <graphic>
-            <ImageView fitHeight="26.0" fitWidth="27.0">
+            <ImageView fitHeight="35.0" fitWidth="31.0">
                <image>
                   <Image url="@../img/icons/calendar-day-solid.png" />
                </image>
@@ -109,7 +111,7 @@
       </Button>
       <Button layoutX="78.0" layoutY="436.0" mnemonicParsing="false" style="-fx-background-color: white;">
          <graphic>
-            <ImageView fitHeight="26.0" fitWidth="27.0">
+            <ImageView fitHeight="33.0" fitWidth="31.0">
                <image>
                   <Image url="@../img/icons/trash-solid.png" />
                </image>
