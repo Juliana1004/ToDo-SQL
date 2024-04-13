@@ -59,7 +59,7 @@
                 <Image url="@../img/icons/magnifying-glass-solid.png" />
             </image>
         </ImageView>
-        <Text layoutX="231.0" layoutY="86.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Today's tasks" wrappingWidth="271.271484375">
+        <Text layoutX="231.0" layoutY="86.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Important tasks" wrappingWidth="271.271484375">
             <font>
                 <Font name="Liberation Sans Bold" size="36.0" />
             </font>
