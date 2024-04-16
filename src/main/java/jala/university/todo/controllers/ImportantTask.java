@@ -49,9 +49,9 @@ public class ImportantTask implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         try {String query = "SELECT t.nameT, t.descripcion, c.nameC AS category_name, t.statusT, t.expiration_date, t.creation_date " +
                 "FROM task t " +
-                "JOIN ToDo td ON t.id = td.id_task " +
+                "JOIN toDo td ON t.id = td.id_task " +
                 "JOIN category c ON t.id_category = c.id " +
-                "WHERE td.email = ? and t.expiration_date = now() or c.nameC = 'Importante'";
+                "WHERE td.email = ? AND (c.nameC = 'Importante' OR t.expiration_date = now() AND c.nameC = 'Importante')";
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setString(1, SignIn.idUser);
             ResultSet resultSet = statement.executeQuery();

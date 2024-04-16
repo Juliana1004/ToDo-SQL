@@ -143,7 +143,7 @@ DELIMITER ;
 
 
 
--- TIGGERS Y PROCEDIMIENTOS PARA LAS TAREAS
+-- TRIGGERS Y PROCEDIMIENTOS PARA LAS TAREAS
 DELIMITER //
 DROP TRIGGER IF EXISTS task_trigger_backup//
 create trigger task_trigger_backup
@@ -206,6 +206,6 @@ BEGIN
     INSERT INTO task (statusT, id_category, nameT, descripcion, expiration_date, creation_date)
     VALUES (p_statusT, p_category, p_nameT, p_descripcion, p_expiration, NOW());
     SET id_task = LAST_INSERT_ID();
-    INSERT INTO ToDo (email, id_task) VALUES (email, id_task);
+    INSERT INTO toDo (email, id_task) VALUES (email, id_task);
 END //
 DELIMITER ;
