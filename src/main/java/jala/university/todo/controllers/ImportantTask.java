@@ -27,14 +27,18 @@ import static jala.university.todo.Main.changeScene;
 import static jala.university.todo.Main.getConnection;
 
 public class ImportantTask implements Initializable {
-    private static Connection connection = getConnection();
+
+    private static final Connection connection = getConnection();
+    Task task = Task.getInstance();
+    ObservableList<Task> tasksObservableList = FXCollections.observableArrayList();
+
     @FXML
     private TableColumn<Task,String> id, titleC, descriptionC, categoryC, statusC, creationC, deadC;
     @FXML
     private TableView<Task> searchTable;
     @FXML
     private TextField searchBar;
-    ObservableList<Task> tasksObservableList = FXCollections.observableArrayList();
+
 
     public void addTask(ActionEvent e) throws IOException {
         changeScene("/views/Task.fxml", "Add task", e);
@@ -51,6 +55,7 @@ public class ImportantTask implements Initializable {
     private void editTask(ActionEvent e) throws IOException {
         changeScene("/views/EditTask.fxml", "Edit task", e);
     }
+
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -103,10 +108,23 @@ public class ImportantTask implements Initializable {
             SortedList<Task> sortedList = new SortedList<>(filteredList);
             sortedList.comparatorProperty().bind(searchTable.comparatorProperty());
             searchTable.setItems(sortedList);
-        }catch (SQLException ex) {
+        } catch (SQLException ex) {
             Logger.getLogger(Dashboard.class.getName()).log(Level.SEVERE, null, ex);
             ex.printStackTrace();
             System.out.println("Fallo en la base de datos-Tabla tasks");
         }
+
+        searchTable.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 1) {
+                Task selectedTask = searchTable.getSelectionModel().getSelectedItem();
+                if (selectedTask != null) {
+                    task.setId(selectedTask.getId());
+                    task.setNameT(selectedTask.getNameT());
+                    task.setDescription(selectedTask.getDescription());
+                    task.setCategory(selectedTask.getCategory());
+                    task.setExpiration_date(selectedTask.getExpiration_date());
+                }
+            }
+        });
     }
 }

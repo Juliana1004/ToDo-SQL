@@ -50,7 +50,7 @@
             </ImageView>
          </graphic>
       </Button>
-      <Button layoutX="78.0" layoutY="248.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="50.0" style="-fx-background-color: white;">
+      <Button layoutX="78.0" layoutY="248.0" mnemonicParsing="false" onAction="#returnDashboard" prefHeight="48.0" prefWidth="50.0" style="-fx-background-color: white;">
          <graphic>
             <ImageView fitHeight="32.0" fitWidth="34.0">
                <image>
@@ -73,13 +73,13 @@
          <children>
             <TableView fx:id="searchTable" prefHeight="459.0" prefWidth="589.0">
                <columns>
-                  <TableColumn fx:id="id" editable="false" prefWidth="30.0" text="id" />
-                  <TableColumn fx:id="titleC" prefWidth="75.0" text="Title" />
-                  <TableColumn fx:id="descriptionC" prefWidth="169.0" text="Description" />
-                  <TableColumn fx:id="categoryC" prefWidth="89.0" text="Category" />
-                  <TableColumn fx:id="statusC" prefWidth="60.0" text="Status" />
-                  <TableColumn fx:id="creationC" minWidth="0.0" prefWidth="83.0" text="Start Date" />
-                  <TableColumn fx:id="deadC" prefWidth="82.0" text="Deadline" />
+                  <TableColumn fx:id="id" editable="false" prefWidth="30.0" text="id" visible="false" />
+                  <TableColumn fx:id="titleC" prefWidth="102.0" text="Title" />
+                  <TableColumn fx:id="descriptionC" prefWidth="174.0" text="Description" />
+                  <TableColumn fx:id="categoryC" text="Category" />
+                  <TableColumn fx:id="statusC" prefWidth="66.0" text="Status" />
+                  <TableColumn fx:id="creationC" minWidth="0.0" prefWidth="82.0" text="Start Date" />
+                  <TableColumn fx:id="deadC" prefWidth="84.0" text="Deadline" />
                </columns>
             </TableView>
          </children>

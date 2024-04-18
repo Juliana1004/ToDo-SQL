@@ -73,13 +73,13 @@
          <children>
             <TableView fx:id="searchTable" prefHeight="459.0" prefWidth="589.0">
                <columns>
-                  <TableColumn fx:id="id" editable="false" prefWidth="30.0" text="id" />
-                  <TableColumn fx:id="titleC" prefWidth="75.0" text="Title" />
-                  <TableColumn fx:id="descriptionC" prefWidth="169.0" text="Description" />
-                  <TableColumn fx:id="categoryC" prefWidth="89.0" text="Category" />
-                  <TableColumn fx:id="statusC" prefWidth="60.0" text="Status" />
-                  <TableColumn fx:id="creationC" minWidth="0.0" prefWidth="83.0" text="Start Date" />
-                  <TableColumn fx:id="deadC" prefWidth="82.0" text="Deadline" />
+                  <TableColumn fx:id="id" editable="false" prefWidth="30.0" text="id" visible="false" />
+                  <TableColumn fx:id="titleC" prefWidth="100.0" text="Title" />
+                  <TableColumn fx:id="descriptionC" prefWidth="163.0" text="Description" />
+                  <TableColumn fx:id="categoryC" prefWidth="78.0" text="Category" />
+                  <TableColumn fx:id="statusC" prefWidth="77.0" text="Status" />
+                  <TableColumn fx:id="creationC" minWidth="0.0" prefWidth="81.0" text="Start Date" />
+                  <TableColumn fx:id="deadC" prefWidth="88.0" text="Deadline" />
                </columns>
             </TableView>
          </children>
