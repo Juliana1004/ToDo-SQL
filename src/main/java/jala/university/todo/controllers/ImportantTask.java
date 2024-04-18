@@ -29,7 +29,7 @@ import static jala.university.todo.Main.getConnection;
 public class ImportantTask implements Initializable {
     private static Connection connection = getConnection();
     @FXML
-    private TableColumn<Task,String> titleC, descriptionC, categoryC, statusC, creationC, deadC;
+    private TableColumn<Task,String> id, titleC, descriptionC, categoryC, statusC, creationC, deadC;
     @FXML
     private TableView<Task> searchTable;
     @FXML
@@ -42,12 +42,19 @@ public class ImportantTask implements Initializable {
     public void returnDashboard(ActionEvent e) throws IOException {
         changeScene("/views/Dashboard.fxml", "Return Dashboard", e);
     }
+    @FXML
     public void exitSession(ActionEvent e) throws IOException {
         changeScene("/views/SignIn.fxml", "Exit", e);
     }
+
+    @FXML
+    private void editTask(ActionEvent e) throws IOException {
+        changeScene("/views/EditTask.fxml", "Edit task", e);
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        try {String query = "SELECT t.nameT, t.descripcion, c.nameC AS category_name, t.statusT, t.expiration_date, t.creation_date " +
+        try {String query = "SELECT t.id, t.nameT, t.descripcion, c.nameC AS category_name, t.statusT, t.expiration_date, t.creation_date " +
                 "FROM task t " +
                 "JOIN toDo td ON t.id = td.id_task " +
                 "JOIN category c ON t.id_category = c.id " +
@@ -56,6 +63,7 @@ public class ImportantTask implements Initializable {
             statement.setString(1, SignIn.idUser);
             ResultSet resultSet = statement.executeQuery();
             while (resultSet.next()) {
+                int id = resultSet.getInt("id");
                 String nameT = resultSet.getString("nameT");
                 String description = resultSet.getString("descripcion");
                 String category = resultSet.getString("category_name");
@@ -63,8 +71,10 @@ public class ImportantTask implements Initializable {
                 String expiration_date = resultSet.getString("expiration_date");
                 String creation_date = resultSet.getString("creation_date");
                 //Populate table
-                tasksObservableList.add(new Task(nameT, description, category, status, expiration_date, creation_date));
+                tasksObservableList.add(new Task(id,nameT, description, category, status, expiration_date, creation_date));
             }
+
+            id.setCellValueFactory(new PropertyValueFactory<>("id"));
             titleC.setCellValueFactory(new PropertyValueFactory<>("nameT"));
             descriptionC.setCellValueFactory(new PropertyValueFactory<>("description"));
             categoryC.setCellValueFactory(new PropertyValueFactory<>("category"));

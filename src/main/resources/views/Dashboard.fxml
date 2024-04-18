@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
@@ -22,48 +21,17 @@
             </ImageView>
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="754.0" layoutY="125.0" prefHeight="34.0" prefWidth="182.0" style="-fx-background-color: #007AF5;">
+      <AnchorPane layoutX="827.0" layoutY="125.0" prefHeight="34.0" prefWidth="109.0" style="-fx-background-color: #007AF5;">
          <children>
-            <Button layoutX="71.0" layoutY="1.0" mnemonicParsing="false" onAction="#addTask" prefHeight="15.0" prefWidth="41.0" style="-fx-background-color: #007AF5;">
-               <graphic>
-                  <ImageView fitHeight="24.0" fitWidth="23.0">
-                     <image>
-                        <Image url="@../img/icons/circle-plus-solid.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-            </Button>
+            <Button layoutX="71.0" layoutY="1.0" mnemonicParsing="false" onAction="#addTask" prefHeight="15.0" prefWidth="41.0" style="-fx-background-color: #007AF5;" />
+            <ImageView fitHeight="24.0" fitWidth="23.0" layoutX="45.0" layoutY="5.0">
+               <image>
+                  <Image url="@../img/icons/circle-plus-solid.png" />
+               </image>
+            </ImageView>
          </children>
       </AnchorPane>
-      <TextField fx:id="searchBar" layoutX="270.0" layoutY="125.0" prefHeight="34.0" prefWidth="467.0" />
-      <ScrollPane layoutX="231.0" layoutY="206.0" prefHeight="442.0" prefWidth="704.0">
-         <content>
-            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="437.0" prefWidth="703.0">
-               <children>
-                  <TableView fx:id="searchTable" prefHeight="424.0" prefWidth="688.0">
-                     <columns>
-                        <TableColumn fx:id="titleC" prefWidth="109.0" text="Title" />
-                        <TableColumn fx:id="descriptionC" prefWidth="266.0" text="Description" />
-                        <TableColumn fx:id="categoryC" prefWidth="98.0" text="Category" />
-                        <TableColumn fx:id="statusC" prefWidth="100.0" text="Status" />
-                        <TableColumn fx:id="creationC" minWidth="0.0" prefWidth="138.0" text="Start Date" />
-                        <TableColumn fx:id="deadC" prefWidth="125.0" text="Deadline" />
-                     </columns>
-                  </TableView>
-               </children>
-            </AnchorPane>
-         </content>
-      </ScrollPane>
-      <ImageView fitHeight="34.0" fitWidth="34.0" layoutX="223.0" layoutY="124.0">
-         <image>
-            <Image url="@../img/icons/magnifying-glass-solid.png" />
-         </image>
-      </ImageView>
-      <Text layoutX="227.0" layoutY="80.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Your assignments">
-         <font>
-            <Font name="Liberation Sans Bold" size="36.0" />
-         </font>
-      </Text>
+      <TextField fx:id="searchBar" layoutX="270.0" layoutY="125.0" prefHeight="34.0" prefWidth="535.0" />
       <Button layoutX="845.0" layoutY="43.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="40.0" style="-fx-background-color: white;">
          <graphic>
             <ImageView fitHeight="41.0" fitWidth="34.0">
@@ -91,41 +59,68 @@
             </ImageView>
          </graphic>
       </Button>
-      <Button layoutX="78.0" layoutY="308.0" mnemonicParsing="false" onAction="#importantTask" prefHeight="49.0" prefWidth="47.0" style="-fx-background-color: white;">
+      <Button layoutX="75.0" layoutY="317.0" mnemonicParsing="false" onAction="#importantTask" prefHeight="49.0" prefWidth="47.0" style="-fx-background-color: white;">
          <graphic>
             <ImageView fitHeight="34.0" fitWidth="41.0">
                <image>
                   <Image url="@../img/icons/star-solid.png" />
                </image>
             </ImageView>
-         </graphic>
-      </Button>
-      <Button layoutX="78.0" layoutY="370.0" mnemonicParsing="false" prefHeight="49.0" prefWidth="47.0" style="-fx-background-color: white;">
-         <graphic>
-            <ImageView fitHeight="35.0" fitWidth="31.0">
-               <image>
-                  <Image url="@../img/icons/calendar-day-solid.png" />
-               </image>
-            </ImageView>
-         </graphic>
-      </Button>
-      <Button layoutX="78.0" layoutY="436.0" mnemonicParsing="false" style="-fx-background-color: white;">
-         <graphic>
-            <ImageView fitHeight="33.0" fitWidth="31.0">
-               <image>
-                  <Image url="@../img/icons/trash-solid.png" />
-               </image>
-            </ImageView>
-         </graphic>
-      </Button>
-      <Button layoutX="72.0" layoutY="606.0" mnemonicParsing="false" style="-fx-background-color: white;">
-         <graphic>
-            <ImageView fitHeight="34.0" fitWidth="40.0">
-               <image>
-                  <Image url="@../img/icons/gear-solid.png" />
-               </image>
-            </ImageView>
-         </graphic>
-      </Button>
+         </graphic></Button>
+      <Button layoutX="78.0" layoutY="436.0" mnemonicParsing="false" style="-fx-background-color: white;" />
+      <Button layoutX="72.0" layoutY="606.0" mnemonicParsing="false" style="-fx-background-color: white;" />
+      <AnchorPane layoutX="218.0" layoutY="190.0" minHeight="0.0" minWidth="0.0" prefHeight="459.0" prefWidth="589.0">
+         <children>
+            <TableView fx:id="searchTable" prefHeight="459.0" prefWidth="589.0">
+               <columns>
+                  <TableColumn fx:id="id" editable="false" prefWidth="30.0" text="id" />
+                  <TableColumn fx:id="titleC" prefWidth="75.0" text="Title" />
+                  <TableColumn fx:id="descriptionC" prefWidth="169.0" text="Description" />
+                  <TableColumn fx:id="categoryC" prefWidth="89.0" text="Category" />
+                  <TableColumn fx:id="statusC" prefWidth="60.0" text="Status" />
+                  <TableColumn fx:id="creationC" minWidth="0.0" prefWidth="83.0" text="Start Date" />
+                  <TableColumn fx:id="deadC" prefWidth="82.0" text="Deadline" />
+               </columns>
+            </TableView>
+         </children>
+      </AnchorPane>
+      <ImageView fitHeight="34.0" fitWidth="34.0" layoutX="220.0" layoutY="125.0">
+         <image>
+            <Image url="@../img/icons/magnifying-glass-solid.png" />
+         </image>
+      </ImageView>
+      <Text layoutX="237.0" layoutY="90.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Your assignments">
+         <font>
+            <Font name="Liberation Sans Bold" size="36.0" />
+         </font>
+      </Text>
+      <AnchorPane layoutX="827.0" layoutY="190.0" prefHeight="34.0" prefWidth="109.0" style="-fx-background-color: #007AF5;">
+         <children>
+            <Button fx:id="btnEdit" layoutX="27.0" layoutY="4.0" mnemonicParsing="false" onAction="#editTask" prefHeight="24.0" prefWidth="52.0" style="-fx-background-color: #007AF5;" text="EDIT">
+               <font>
+                  <Font name="Liberation Sans Bold" size="13.0" />
+               </font>
+            </Button>
+         </children>
+      </AnchorPane>
+      <AnchorPane layoutX="829.0" layoutY="248.0" prefHeight="34.0" prefWidth="109.0" style="-fx-background-color: #007AF5;">
+         <children>
+            <Button layoutX="17.0" layoutY="4.0" mnemonicParsing="false" prefHeight="24.0" prefWidth="77.0" style="-fx-background-color: #007AF5;" text="DELETE">
+               <font>
+                  <Font name="Liberation Sans Bold" size="13.0" />
+               </font>
+            </Button>
+         </children>
+      </AnchorPane>
+      <ImageView fitHeight="33.0" fitWidth="31.0" layoutX="89.0" layoutY="387.0">
+         <image>
+            <Image url="@../img/icons/trash-solid.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="34.0" fitWidth="40.0" layoutX="85.0" layoutY="606.0">
+         <image>
+            <Image url="@../img/icons/gear-solid.png" />
+         </image>
+      </ImageView>
    </children>
 </AnchorPane>

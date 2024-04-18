@@ -13,7 +13,7 @@ import java.sql.*;
 import static jala.university.todo.Main.changeScene;
 
 public class AddTask {
-    private static Connection connection = Main.getConnection();
+    private static final Connection connection = Main.getConnection();
     @FXML
     private TextField Description;
     @FXML
@@ -32,13 +32,14 @@ public class AddTask {
             addTaskDataBase();
         }
     }
+
     @FXML
-    public void initialize() throws SQLException{
+    public void initialize() throws SQLException {
         // Crear una lista observable de elementos para el ComboBox
         ObservableList<String> categoriesList = FXCollections.observableArrayList();
         PreparedStatement stmt = connection.prepareStatement("SELECT nameC FROM category");
         ResultSet rs = stmt.executeQuery();
-        while (rs.next())   {
+        while (rs.next()) {
             String category = rs.getString("nameC");
             categoriesList.add(category);
         }
@@ -75,8 +76,11 @@ public class AddTask {
         stmt.setString(6, SignIn.idUser);
         stmt.executeUpdate();
     }
-    public void exitSession(ActionEvent e) throws IOException {
+
+    @FXML
+    private void returnPage(ActionEvent e) throws IOException {
         changeScene("/views/Dashboard.fxml", "Return Dashboard", e);
     }
+
 }
 
