@@ -54,14 +54,14 @@
             </TableView>
          </children>
       </AnchorPane>
-      <Button fx:id="btnEdit" layoutX="803.0" layoutY="166.0" mnemonicParsing="false" onAction="#editTask" prefHeight="34.0" prefWidth="112.0" style="-fx-background-color: #007AF5; -fx-border-color: black;">
+      <Button fx:id="btnReturnTask" layoutX="803.0" layoutY="166.0" mnemonicParsing="false" onAction="#returnTask" prefHeight="34.0" prefWidth="112.0" style="-fx-background-color: #007AF5; -fx-border-color: black;">
          <font>
             <Font name="Liberation Sans Bold" size="13.0" />
          </font>
          <graphic>
             <ImageView fitHeight="24.0" fitWidth="23.0">
                <image>
-                  <Image url="@../img/icons/boligrafo.png" />
+                  <Image url="@../img/icons/volver-flecha.png" />
                </image>
             </ImageView>
          </graphic>

@@ -34,6 +34,7 @@ public class TrashTask implements Initializable {
     private static final Connection connection = getConnection();
     Task task = Task.getInstance();
     ObservableList<Task> tasksObservableList = FXCollections.observableArrayList();
+    int backUpTask = 0;
 
     @FXML
     private TableColumn<Task,String> id, titleC, descriptionC, categoryC, statusC, creationC, deadC;
@@ -66,9 +67,12 @@ public class TrashTask implements Initializable {
     }
 
     @FXML
-    private void editTask(ActionEvent e) throws IOException {
+    private void returnTask(ActionEvent e) throws IOException {
         if (taskSelected){
-            changeScene("/views/EditTask.fxml", "Edit task", e);
+            sqlReturn();
+            txtMessage.setText("The task returned successfully.");
+            MessageUpdater messageUpdater = new MessageUpdater();
+            messageUpdater.setTimeline(txtMessage);
         }
         else {
             txtMessage.setText("You must select a task to edit it.");
@@ -80,12 +84,12 @@ public class TrashTask implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        try {String query = "SELECT u.nameU, t.id, t.nameT, t.descripcion, c.nameC AS category_name, t.statusT, t.expiration_date, t.creation_date " +
-                "FROM task t " +
-                "JOIN toDo td ON t.id = td.id_task " +
+        try {String query = "SELECT t.backup_id, u.nameU, t.id, t.nameT, t.descripcion, c.nameC AS category_name, t.statusT, t.expiration_date, t.creation_date " +
+                "FROM taskBackUp t " +
+                "JOIN toDoBackUp td ON t.id = td.id_taskB " +
                 "JOIN userT u ON td.email = u.email " +
                 "JOIN category c ON t.id_category = c.id " +
-                "WHERE td.email = ? AND (c.nameC = 'Importante' OR t.expiration_date = now() AND c.nameC = 'Importante')";
+                "WHERE td.email = ?";
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setString(1, SignIn.idUser);
             ResultSet resultSet = statement.executeQuery();
@@ -118,16 +122,13 @@ public class TrashTask implements Initializable {
             statusC.setResizable(false);
             creationC.setResizable(false);
             deadC.setResizable(false);
-
             FilteredList<Task> filteredList = new FilteredList<>(tasksObservableList, b -> true);
             searchBar.textProperty().addListener((observable, oldValue, newValue) -> {
                 filteredList.setPredicate(task -> {
                     if (newValue == null || newValue.trim().isEmpty()) {
                         return true; // Mostrar todos
                     }
-
                     String searchKeyword = newValue.trim().toLowerCase();
-
                     return task.getNameT().toLowerCase().contains(searchKeyword)
                             || task.getDescription().toLowerCase().contains(searchKeyword)
                             || task.getCategory().toLowerCase().contains(searchKeyword)
@@ -159,5 +160,27 @@ public class TrashTask implements Initializable {
             }
         });
     }
-
+    public void sqlReturn() {
+        String sqlIdBackUp = "SELECT backup_id FROM taskBackUp WHERE id = ?";
+        String sqlReturn = "CALL moveTaskFromBackup(?, ?,?)";
+        try {
+            // Obtener el backup_id de la tarea de respaldo
+            PreparedStatement statement = connection.prepareStatement(sqlIdBackUp);
+            statement.setInt(1, task.getId());
+            ResultSet resultSet = statement.executeQuery();
+            if (resultSet.next()) {
+                int backupId = resultSet.getInt("backup_id");
+                PreparedStatement statement1 = connection.prepareStatement(sqlReturn);
+                statement1.setInt(1, backupId);
+                statement1.setString(2, SignIn.idUser);
+                statement1.setString(3, task.getNameT());
+                statement1.executeUpdate();
+                System.out.println("Tarea devuelta exitosamente.");
+            } else {
+                System.out.println("No se encontró ninguna entrada de respaldo para la tarea seleccionada.");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 }

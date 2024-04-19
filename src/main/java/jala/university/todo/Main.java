@@ -24,7 +24,7 @@ public class Main extends Application {
     @Override
     public void start(Stage Stage) {
         try {
-            Parent root = FXMLLoader.load(getClass().getResource("/views/SignUp.fxml"));
+            Parent root = FXMLLoader.load(getClass().getResource("/views/SignIn.fxml"));
             Scene scene = new Scene(root,825,525);
             Stage.setScene(scene);
             Stage.setResizable(false);

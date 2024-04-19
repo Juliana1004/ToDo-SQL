@@ -6,7 +6,10 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 
 import java.io.IOException;
@@ -47,8 +50,6 @@ public class AddTask {
             String category = rs.getString("nameC");
             categoriesList.add(category);
         }
-
-        // Establecer la lista de elementos en el ComboBox
         categoriesComboBox.setItems(categoriesList);
     }
 
@@ -70,7 +71,9 @@ public class AddTask {
         } else {
             categoryId = 0;
         }
-        String sql = "{CALL add_task(?,?,?,?,?,?)}";
+
+        System.out.println("No hay error y llega a la base");
+        String sql = "{CALL add_task(?,?,?,?,?,?,?)}";
         CallableStatement stmt = connection.prepareCall(sql);
         stmt.setString(1, status);
         stmt.setString(2, String.valueOf(categoryId));
@@ -78,17 +81,22 @@ public class AddTask {
         stmt.setString(4, name);
         stmt.setString(5, deadline);
         stmt.setString(6, SignIn.idUser);
+        stmt.registerOutParameter(7, Types.BOOLEAN);
         stmt.executeUpdate();
-        txtMessage.setText("Task added");
-        MessageUpdater messageUpdater = new MessageUpdater();
-        messageUpdater.setTimeline(txtMessage);
 
+        if (stmt.getBoolean(7)) {
+            txtMessage.setText("Task added");
+            MessageUpdater messageUpdater = new MessageUpdater();
+            messageUpdater.setTimeline(txtMessage);
+        }else {
+            txtMessage.setText("Task is exist");
+            MessageUpdater messageUpdater = new MessageUpdater();
+            messageUpdater.setTimeline(txtMessage);
+        }
     }
 
     @FXML
     private void returnPage(ActionEvent e) throws IOException {
         changeScene("/views/Dashboard.fxml", "Return Dashboard", e);
     }
-
 }
-

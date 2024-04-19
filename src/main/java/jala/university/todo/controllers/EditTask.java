@@ -20,10 +20,8 @@ import java.time.LocalDate;
 import static jala.university.todo.Main.changeScene;
 
 public class EditTask {
-
     private static final Connection connection = Main.getConnection();
     Task task = Task.getInstance();
-
     @FXML
     private TextField title;
     @FXML
@@ -34,17 +32,13 @@ public class EditTask {
     private ComboBox<String> categoriesComboBox, statusComboBox;
     @FXML
     private Text txtMessage;
-    private final String[] status = {"Pendiente", "Completado"};
-
+    private final String[] status = {"Pendiente", "Completado", "Cancelado"};
     @FXML
     public void returnPage(ActionEvent e) throws IOException {
         changeScene("/views/Dashboard.fxml", "Return Dashboard", e);
     }
-
     public void initialize() {
-
         statusComboBox.getItems().addAll(status);
-
         try {
             ObservableList<String> categoriesList = FXCollections.observableArrayList();
             PreparedStatement stmt = connection.prepareStatement("SELECT nameC FROM category");
@@ -53,11 +47,8 @@ public class EditTask {
                 String category = rs.getString("nameC");
                 categoriesList.add(category);
             }
-
             // Establecer la lista de elementos en el ComboBox
             categoriesComboBox.setItems(categoriesList);
-
-            //Llamar los valores de la tarea seleccionada
             title.setText(task.getNameT());
             description.setText(task.getDescription());
             if (task.getExpiration_date() != null) {
@@ -65,40 +56,32 @@ public class EditTask {
             }
             categoriesComboBox.setValue(task.getCategory());
             statusComboBox.setValue(task.getStatus());
-
             rs.close();
             stmt.close();
         } catch (SQLException ex) {
             ex.printStackTrace();
         }
     }
-
     public void saveTask() {
-
         if (title.getText().isEmpty() || deadline.isDisable()) {
             txtMessage.setText("Nothing to save");
             MessageUpdater messageUpdater = new MessageUpdater();
             messageUpdater.setTimeline(txtMessage);
         }
-
         else {
-
             title.setEditable(false);
             description.setEditable(false);
             deadline.setDisable(true);
             statusComboBox.setDisable(true);
             txtMessage.setText("");
-
             int id = task.getId();
             String fieldTitle = title.getText();
             String fieldDescription = description.getText();
             String fieldDeadline = "";
             String fieldStatus = statusComboBox.getValue();
-
             if (deadline.getValue() != null) {
                 fieldDeadline = deadline.getValue().toString();
             }
-
             try {
                 String query = "UPDATE task SET nameT = ?, descripcion = ?, expiration_date = ?, statusT = ? WHERE id = ?";
                 PreparedStatement statement = connection.prepareStatement(query);
@@ -118,9 +101,7 @@ public class EditTask {
             }
         }
     }
-
     public void editTask() {
-
         if (title.getText().isEmpty()){
             txtMessage.setText("Nothing to edit");
             MessageUpdater messageUpdater = new MessageUpdater();
@@ -132,49 +113,34 @@ public class EditTask {
             deadline.setDisable(false);
             statusComboBox.setDisable(false);
         }
-
     }
-
     public void deleteTask() {
-
         title.setEditable(false);
         description.setEditable(false);
         deadline.setDisable(true);
-
         int id = task.getId();
         String email = SignIn.idUser;
-
-
         if (title.getText().isEmpty()){
             txtMessage.setText("Nothing to delete");
             MessageUpdater messageUpdater = new MessageUpdater();
             messageUpdater.setTimeline(txtMessage);
         }
-
         else {
             try {
-                String query1 = "DELETE FROM toDo WHERE id_task = ? and email = ?";
+                String query1 = "call task_backup (?,?,?)";
                 PreparedStatement statement1 = connection.prepareStatement(query1);
-                statement1.setInt(1, id);
-                statement1.setString(2, email);
+                statement1.setString(1, email);
+                statement1.setInt(2, id);
+                statement1.setString(3, title.getText());
                 statement1.executeUpdate();
                 statement1.close();
-
-                String query2 = "DELETE FROM task WHERE id = ?";
-                PreparedStatement statement2 = connection.prepareStatement(query2);
-                statement2.setInt(1, id);
-                statement2.executeUpdate();
-                statement2.close();
-
                 title.setText("");
                 description.setText("");
                 deadline.setValue(null);
                 categoriesComboBox.setValue("");
-
                 txtMessage.setText("Task deleted");
                 MessageUpdater messageUpdater = new MessageUpdater();
                 messageUpdater.setTimeline(txtMessage);
-
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }

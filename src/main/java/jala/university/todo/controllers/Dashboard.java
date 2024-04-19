@@ -50,12 +50,9 @@ public class Dashboard implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         try {
 
-            String taskQuery = "SELECT u.nameU, t.id, t.nameT, t.descripcion, c.nameC AS category_name, t.statusT, t.expiration_date, t.creation_date " +
-                    "FROM task t " +
-                    "JOIN toDo td ON t.id = td.id_task " +
-                    "JOIN userT u ON td.email = u.email " +
-                    "JOIN category c ON t.id_category = c.id " +
-                    "WHERE td.email = ?";
+            String taskQuery = "SELECT u.nameU, t.id, t.nameT, t.descripcion, c.nameC AS category_name, t.statusT, " +
+                    "t.expiration_date, t.creation_date " + "FROM task t " + "JOIN toDo td ON t.id = td.id_task " +
+                    "JOIN userT u ON td.email = u.email " + "JOIN category c ON t.id_category = c.id " + "WHERE td.email = ?";
             PreparedStatement statement = connection.prepareStatement(taskQuery);
             statement.setString(1, SignIn.idUser);
             ResultSet resultSet = statement.executeQuery();
@@ -148,7 +145,7 @@ public class Dashboard implements Initializable {
     }
 
     @FXML
-    private void importantTaskView (ActionEvent e) throws IOException {
+    private void importantTaskView(ActionEvent e) throws IOException {
         changeScene("/views/ImportantTask.fxml", "Important task", e);
     }
 
@@ -159,11 +156,10 @@ public class Dashboard implements Initializable {
 
     @FXML
     private void editTask(ActionEvent e) throws IOException {
-        if (taskSelected){
+        if (taskSelected) {
             changeScene("/views/EditTask.fxml", "Edit task", e);
-        }
-        else {
-            txtMessage.setText("You must select a task to edit it");
+        } else {
+            txtMessage.setText("You must select a task to edit it.");
             MessageUpdater messageUpdater = new MessageUpdater();
             messageUpdater.setTimeline(txtMessage);
         }
