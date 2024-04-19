@@ -2,12 +2,14 @@ package jala.university.todo.controllers;
 
 import jala.university.todo.Main;
 import jala.university.todo.tables.Users;
+import jala.university.todo.utils.MessageUpdater;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.text.Text;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
@@ -29,7 +31,7 @@ public class SingUp {
     @FXML
     private PasswordField passwordTextField;
     @FXML
-    private Label signupMessage;
+    private Text txtMessage;
 
     public void signIn(ActionEvent e) throws IOException {
         changeScene("/views/SignIn.fxml", "Sign In", e);
@@ -58,7 +60,9 @@ public class SingUp {
             stmt.executeUpdate();
             String mensaje = stmt.getString(6);
             Platform.runLater(() -> {
-                signupMessage.setText(mensaje);
+                txtMessage.setText(mensaje);
+                MessageUpdater messageUpdater = new MessageUpdater();
+                messageUpdater.setTimeline(txtMessage);
             });
         }catch (Exception e){
             System.out.println("Error y revisar");

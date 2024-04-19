@@ -79,4 +79,8 @@ public class Task {
     public void setExpiration_date(String expiration_date) {
         this.expiration_date = expiration_date;
     }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
 }

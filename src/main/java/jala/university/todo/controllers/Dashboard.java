@@ -1,6 +1,7 @@
 package jala.university.todo.controllers;
 
 import jala.university.todo.tables.Task;
+import jala.university.todo.utils.MessageUpdater;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -12,6 +13,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.text.Text;
 
 import java.io.IOException;
 import java.net.URL;
@@ -31,6 +33,7 @@ public class Dashboard implements Initializable {
     private static final Connection connection = getConnection();
     Task task = Task.getInstance();
     ObservableList<Task> tasksObservableList = FXCollections.observableArrayList();
+    private boolean taskSelected = false;
 
     @FXML
     private TableColumn<Task, String> id, titleC, descriptionC, categoryC, statusC, creationC, deadC;
@@ -38,19 +41,28 @@ public class Dashboard implements Initializable {
     private TableView<Task> searchTable;
     @FXML
     private TextField searchBar;
+    @FXML
+    private Text printName;
+    @FXML
+    private Text txtMessage;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         try {
-            String query = "SELECT t.id, t.nameT, t.descripcion, c.nameC AS category_name, t.statusT, t.expiration_date, t.creation_date " +
+
+            String taskQuery = "SELECT u.nameU, t.id, t.nameT, t.descripcion, c.nameC AS category_name, t.statusT, t.expiration_date, t.creation_date " +
                     "FROM task t " +
                     "JOIN toDo td ON t.id = td.id_task " +
+                    "JOIN userT u ON td.email = u.email " +
                     "JOIN category c ON t.id_category = c.id " +
                     "WHERE td.email = ?";
-            PreparedStatement statement = connection.prepareStatement(query);
+            PreparedStatement statement = connection.prepareStatement(taskQuery);
             statement.setString(1, SignIn.idUser);
             ResultSet resultSet = statement.executeQuery();
+
             while (resultSet.next()) {
+
+                String name = resultSet.getString("nameU");
                 int id = resultSet.getInt("id");
                 String nameT = resultSet.getString("nameT");
                 String description = resultSet.getString("descripcion");
@@ -60,7 +72,9 @@ public class Dashboard implements Initializable {
                 String creation_date = resultSet.getString("creation_date");
                 //Populate table
                 tasksObservableList.add(new Task(id, nameT, description, category, status, expiration_date, creation_date));
+                printName.setText("Hi " + name + ",");
             }
+
 
             id.setCellValueFactory(new PropertyValueFactory<>("id"));
             titleC.setCellValueFactory(new PropertyValueFactory<>("nameT"));
@@ -70,6 +84,14 @@ public class Dashboard implements Initializable {
             creationC.setCellValueFactory(new PropertyValueFactory<>("creation_date"));
             deadC.setCellValueFactory(new PropertyValueFactory<>("expiration_date"));
             searchTable.setItems(tasksObservableList);
+
+            titleC.setResizable(false);
+            descriptionC.setResizable(false);
+            categoryC.setResizable(false);
+            statusC.setResizable(false);
+            creationC.setResizable(false);
+            deadC.setResizable(false);
+
 
             FilteredList<Task> filteredList = new FilteredList<>(tasksObservableList, b -> true);
             searchBar.textProperty().addListener((observable, oldValue, newValue) -> {
@@ -102,9 +124,11 @@ public class Dashboard implements Initializable {
             if (event.getClickCount() == 1) {
                 Task selectedTask = searchTable.getSelectionModel().getSelectedItem();
                 if (selectedTask != null) {
+                    taskSelected = true;
                     task.setId(selectedTask.getId());
                     task.setNameT(selectedTask.getNameT());
                     task.setDescription(selectedTask.getDescription());
+                    task.setStatus(selectedTask.getStatus());
                     task.setCategory(selectedTask.getCategory());
                     task.setExpiration_date(selectedTask.getExpiration_date());
                 }
@@ -120,16 +144,28 @@ public class Dashboard implements Initializable {
 
     @FXML
     private void addTask(ActionEvent e) throws IOException {
-        changeScene("/views/Task.fxml", "Add task", e);
+        changeScene("/views/AddTask.fxml", "Add task", e);
     }
 
     @FXML
-    private void importantTask(ActionEvent e) throws IOException {
+    private void importantTaskView (ActionEvent e) throws IOException {
         changeScene("/views/ImportantTask.fxml", "Important task", e);
     }
 
     @FXML
+    private void trashTaskView(ActionEvent e) throws IOException {
+        changeScene("/views/TrashTask.fxml", "Trash task", e);
+    }
+
+    @FXML
     private void editTask(ActionEvent e) throws IOException {
-        changeScene("/views/EditTask.fxml", "Edit task", e);
+        if (taskSelected){
+            changeScene("/views/EditTask.fxml", "Edit task", e);
+        }
+        else {
+            txtMessage.setText("You must select a task to edit it");
+            MessageUpdater messageUpdater = new MessageUpdater();
+            messageUpdater.setTimeline(txtMessage);
+        }
     }
 }

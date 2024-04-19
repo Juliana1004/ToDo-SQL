@@ -2,6 +2,7 @@ package jala.university.todo.controllers;
 
 import jala.university.todo.Main;
 import jala.university.todo.tables.Task;
+import jala.university.todo.utils.MessageUpdater;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -10,6 +11,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.text.Text;
 
 import java.io.IOException;
 import java.sql.*;
@@ -29,7 +31,10 @@ public class EditTask {
     @FXML
     private DatePicker deadline;
     @FXML
-    private ComboBox<String> categoriesComboBox;
+    private ComboBox<String> categoriesComboBox, statusComboBox;
+    @FXML
+    private Text txtMessage;
+    private final String[] status = {"Pendiente", "Completado"};
 
     @FXML
     public void returnPage(ActionEvent e) throws IOException {
@@ -37,6 +42,9 @@ public class EditTask {
     }
 
     public void initialize() {
+
+        statusComboBox.getItems().addAll(status);
+
         try {
             ObservableList<String> categoriesList = FXCollections.observableArrayList();
             PreparedStatement stmt = connection.prepareStatement("SELECT nameC FROM category");
@@ -56,6 +64,7 @@ public class EditTask {
                 deadline.setValue(LocalDate.parse(task.getExpiration_date()));
             }
             categoriesComboBox.setValue(task.getCategory());
+            statusComboBox.setValue(task.getStatus());
 
             rs.close();
             stmt.close();
@@ -64,30 +73,111 @@ public class EditTask {
         }
     }
 
-    @FXML
-    public void modifyTask() {
-        int id = task.getId();
-        String fieldTitle = title.getText();
-        String fieldDescription = description.getText();
-        String fieldDeadline = "";
+    public void saveTask() {
 
-        if (deadline.getValue() != null) {
-            fieldDeadline = deadline.getValue().toString();
+        if (title.getText().isEmpty() || deadline.isDisable()) {
+            txtMessage.setText("Nothing to save");
+            MessageUpdater messageUpdater = new MessageUpdater();
+            messageUpdater.setTimeline(txtMessage);
         }
 
-        try {
-            String query = "UPDATE task SET nameT = ?, descripcion = ?, expiration_date = ? WHERE id = ?";
-            PreparedStatement statement = connection.prepareStatement(query);
-            statement.setString(1, fieldTitle);
-            statement.setString(2, fieldDescription);
-            statement.setString(3, fieldDeadline);
-            statement.setInt(4, id);
-            statement.executeUpdate();
-            statement.close();
-            System.out.println("Data updated");
+        else {
 
-        } catch (SQLException ex) {
-            ex.printStackTrace();
+            title.setEditable(false);
+            description.setEditable(false);
+            deadline.setDisable(true);
+            statusComboBox.setDisable(true);
+            txtMessage.setText("");
+
+            int id = task.getId();
+            String fieldTitle = title.getText();
+            String fieldDescription = description.getText();
+            String fieldDeadline = "";
+            String fieldStatus = statusComboBox.getValue();
+
+            if (deadline.getValue() != null) {
+                fieldDeadline = deadline.getValue().toString();
+            }
+
+            try {
+                String query = "UPDATE task SET nameT = ?, descripcion = ?, expiration_date = ?, statusT = ? WHERE id = ?";
+                PreparedStatement statement = connection.prepareStatement(query);
+                statement.setString(1, fieldTitle);
+                statement.setString(2, fieldDescription);
+                statement.setString(3, fieldDeadline);
+                statement.setString(4, fieldStatus);
+                statement.setInt(5, id);
+                statement.executeUpdate();
+                statement.close();
+                txtMessage.setText("Task update");
+                MessageUpdater messageUpdater = new MessageUpdater();
+                messageUpdater.setTimeline(txtMessage);
+
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+        }
+    }
+
+    public void editTask() {
+
+        if (title.getText().isEmpty()){
+            txtMessage.setText("Nothing to edit");
+            MessageUpdater messageUpdater = new MessageUpdater();
+            messageUpdater.setTimeline(txtMessage);
+        }
+        else {
+            title.setEditable(true);
+            description.setEditable(true);
+            deadline.setDisable(false);
+            statusComboBox.setDisable(false);
+        }
+
+    }
+
+    public void deleteTask() {
+
+        title.setEditable(false);
+        description.setEditable(false);
+        deadline.setDisable(true);
+
+        int id = task.getId();
+        String email = SignIn.idUser;
+
+
+        if (title.getText().isEmpty()){
+            txtMessage.setText("Nothing to delete");
+            MessageUpdater messageUpdater = new MessageUpdater();
+            messageUpdater.setTimeline(txtMessage);
+        }
+
+        else {
+            try {
+                String query1 = "DELETE FROM toDo WHERE id_task = ? and email = ?";
+                PreparedStatement statement1 = connection.prepareStatement(query1);
+                statement1.setInt(1, id);
+                statement1.setString(2, email);
+                statement1.executeUpdate();
+                statement1.close();
+
+                String query2 = "DELETE FROM task WHERE id = ?";
+                PreparedStatement statement2 = connection.prepareStatement(query2);
+                statement2.setInt(1, id);
+                statement2.executeUpdate();
+                statement2.close();
+
+                title.setText("");
+                description.setText("");
+                deadline.setValue(null);
+                categoriesComboBox.setValue("");
+
+                txtMessage.setText("Task deleted");
+                MessageUpdater messageUpdater = new MessageUpdater();
+                messageUpdater.setTimeline(txtMessage);
+
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
         }
     }
 }

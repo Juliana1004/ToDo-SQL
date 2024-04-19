@@ -1,14 +1,11 @@
 package jala.university.todo.controllers;
 
 import jala.university.todo.Main;
+import jala.university.todo.utils.MessageUpdater;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.cfg.Configuration;
-import org.hibernate.query.Query;
+import javafx.scene.text.Text;
 
 import java.io.IOException;
 import java.sql.*;
@@ -29,7 +26,7 @@ public class SignIn {
     @FXML
     private TextField passwordTextField, emailTextField;
     @FXML
-    private Label signingMessage;
+    private Text txtMessage;
 
     // Método para cambiar a la vista de registro (SignUp.fxml)
     public void signUp(ActionEvent e) throws IOException {
@@ -44,7 +41,7 @@ public class SignIn {
 
         // Verificar si el usuario está bloqueado temporalmente debido a intentos fallidos anteriores
         if (isUserLockedOut()) {
-            signingMessage.setText("Su cuenta está bloqueada temporalmente. Intente nuevamente en 2 horas.");
+            txtMessage.setText("Su cuenta está bloqueada temporalmente. Intente nuevamente en 2 horas.");
             return;
         }
         idUser = email;
@@ -63,7 +60,9 @@ public class SignIn {
             intoApp(actionEvent); // Cambiar a la vista del panel de control
             resetLoginAttempts(); // Restablecer el contador de intentos de inicio de sesión
         } else {
-            signingMessage.setText("Credenciales inválidas.");
+            txtMessage.setText("Invalid credentials");
+            MessageUpdater messageUpdater = new MessageUpdater();
+            messageUpdater.setTimeline(txtMessage);
             recordFailedLoginAttempt(); // Registrar el intento de inicio de sesión fallido
         }
     }

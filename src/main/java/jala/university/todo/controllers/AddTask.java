@@ -1,11 +1,13 @@
 package jala.university.todo.controllers;
 
 import jala.university.todo.Main;
+import jala.university.todo.utils.MessageUpdater;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.text.Text;
 
 import java.io.IOException;
 import java.sql.*;
@@ -15,18 +17,20 @@ import static jala.university.todo.Main.changeScene;
 public class AddTask {
     private static final Connection connection = Main.getConnection();
     @FXML
-    private TextField Description;
+    private TextField title;
     @FXML
-    private TextArea DetailsArea;
+    private TextArea description;
     @FXML
-    private DatePicker Deadline;
+    private DatePicker deadline;
     @FXML
     private ComboBox<String> categoriesComboBox;
+    @FXML
+    private Text txtMessage;
 
 
     @FXML
-    private void onAddTaskButtonClick() throws SQLException {
-        if (DetailsArea.getText().isEmpty() || Deadline.getValue() == null) {
+    private void addTask() throws SQLException {
+        if (description.getText().isEmpty() || deadline.getValue() == null) {
             System.out.println("Error");
         } else {
             addTaskDataBase();
@@ -49,12 +53,12 @@ public class AddTask {
     }
 
     public void addTaskDataBase() throws SQLException {
-        String name = DetailsArea.getText();
-        if (Description.getText().isEmpty()) {
-            Description.setText(" ");
+        String name = description.getText();
+        if (title.getText().isEmpty()) {
+            title.setText(" ");
         }
-        String description = Description.getText();
-        String deadline = Deadline.getValue().toString();
+        String description = title.getText();
+        String deadline = this.deadline.getValue().toString();
         String category = categoriesComboBox.getSelectionModel().getSelectedItem();
         String status = "Pendiente";
         PreparedStatement stmt1 = connection.prepareStatement("SELECT id FROM category WHERE nameC = ?");
@@ -75,6 +79,10 @@ public class AddTask {
         stmt.setString(5, deadline);
         stmt.setString(6, SignIn.idUser);
         stmt.executeUpdate();
+        txtMessage.setText("Task added");
+        MessageUpdater messageUpdater = new MessageUpdater();
+        messageUpdater.setTimeline(txtMessage);
+
     }
 
     @FXML
