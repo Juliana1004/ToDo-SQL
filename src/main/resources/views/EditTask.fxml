@@ -20,7 +20,7 @@
                <opaqueInsets>
                   <Insets />
                </opaqueInsets></DatePicker>
-            <ComboBox fx:id="categoriesComboBox" disable="true" layoutX="220.0" layoutY="391.0" prefHeight="25.0" prefWidth="194.0" styleClass="textIcons" visibleRowCount="3" />
+            <ComboBox fx:id="categoriesComboBox" disable="true"  layoutX="220.0" layoutY="391.0" prefHeight="25.0" prefWidth="194.0" styleClass="textIcons" visibleRowCount="3" />
             <Text layoutX="30.0" layoutY="370.0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="text" text="Expiration date:" textAlignment="RIGHT" wrappingWidth="183.0" />
             <Text layoutX="130.0" layoutY="88.0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="titleText" text="Task" textAlignment="CENTER" wrappingWidth="183.0">
                <font>

@@ -78,23 +78,26 @@ public class EditTask {
             description.setEditable(false);
             deadline.setDisable(true);
             statusComboBox.setDisable(true);
+            categoriesComboBox.setDisable(true);
             txtMessage.setText("");
             int id = task.getId();
             String fieldTitle = title.getText();
             String fieldDescription = description.getText();
             String fieldDeadline = "";
             String fieldStatus = statusComboBox.getValue();
+            int fieldCategory = categoryId();
             if (deadline.getValue() != null) {
                 fieldDeadline = deadline.getValue().toString();
             }
             try {
-                String query = "UPDATE task SET nameT = ?, descripcion = ?, expiration_date = ?, statusT = ? WHERE id = ?";
+                String query = "UPDATE task SET nameT = ?, descripcion = ?, expiration_date = ?, id_category = ?,statusT = ? WHERE id = ?";
                 PreparedStatement statement = connection.prepareStatement(query);
                 statement.setString(1, fieldTitle);
                 statement.setString(2, fieldDescription);
                 statement.setString(3, fieldDeadline);
-                statement.setString(4, fieldStatus);
-                statement.setInt(5, id);
+                statement.setInt(4, fieldCategory);
+                statement.setString(5, fieldStatus);
+                statement.setInt(6, id);
                 statement.executeUpdate();
                 statement.close();
                 txtMessage.setText("Task update");
@@ -117,6 +120,8 @@ public class EditTask {
             description.setEditable(true);
             deadline.setDisable(false);
             statusComboBox.setDisable(false);
+            categoriesComboBox.setDisable(false);
+            txtMessage.setText(" ");
         }
     }
 
@@ -150,6 +155,21 @@ public class EditTask {
                 ex.printStackTrace();
             }
         }
+    }
+    private int categoryId() {
+        int categoryId = 0;
+        String category = categoriesComboBox.getValue();
+        try {
+            PreparedStatement stmt = connection.prepareStatement("SELECT id FROM category WHERE nameC = ?");
+            stmt.setString(1, category);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                categoryId = rs.getInt("id");
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
+        return categoryId;
     }
 }
 

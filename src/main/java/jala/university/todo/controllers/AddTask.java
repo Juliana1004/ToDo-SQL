@@ -81,7 +81,7 @@ public class AddTask {
         } else {
             categoryId = 0;
         }
-        
+
         String sql = "{CALL add_task(?,?,?,?,?,?,?)}";
         CallableStatement stmt = connection.prepareCall(sql);
         stmt.setString(1, status);
