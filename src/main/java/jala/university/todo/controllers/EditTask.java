@@ -14,13 +14,17 @@ import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 
 import java.io.IOException;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.LocalDate;
 
 import static jala.university.todo.Main.changeScene;
 
 public class EditTask {
     private static final Connection connection = Main.getConnection();
+    private final String[] status = {"Pendiente", "Completado", "Cancelado"};
     Task task = Task.getInstance();
     @FXML
     private TextField title;
@@ -32,11 +36,12 @@ public class EditTask {
     private ComboBox<String> categoriesComboBox, statusComboBox;
     @FXML
     private Text txtMessage;
-    private final String[] status = {"Pendiente", "Completado", "Cancelado"};
+
     @FXML
     public void returnPage(ActionEvent e) throws IOException {
         changeScene("/views/Dashboard.fxml", "Return Dashboard", e);
     }
+
     public void initialize() {
         statusComboBox.getItems().addAll(status);
         try {
@@ -62,13 +67,13 @@ public class EditTask {
             ex.printStackTrace();
         }
     }
+
     public void saveTask() {
         if (title.getText().isEmpty() || deadline.isDisable()) {
             txtMessage.setText("Nothing to save");
             MessageUpdater messageUpdater = new MessageUpdater();
             messageUpdater.setTimeline(txtMessage);
-        }
-        else {
+        } else {
             title.setEditable(false);
             description.setEditable(false);
             deadline.setDisable(true);
@@ -101,31 +106,31 @@ public class EditTask {
             }
         }
     }
+
     public void editTask() {
-        if (title.getText().isEmpty()){
+        if (title.getText().isEmpty()) {
             txtMessage.setText("Nothing to edit");
             MessageUpdater messageUpdater = new MessageUpdater();
             messageUpdater.setTimeline(txtMessage);
-        }
-        else {
+        } else {
             title.setEditable(true);
             description.setEditable(true);
             deadline.setDisable(false);
             statusComboBox.setDisable(false);
         }
     }
+
     public void deleteTask() {
         title.setEditable(false);
         description.setEditable(false);
         deadline.setDisable(true);
         int id = task.getId();
         String email = SignIn.idUser;
-        if (title.getText().isEmpty()){
+        if (title.getText().isEmpty()) {
             txtMessage.setText("Nothing to delete");
             MessageUpdater messageUpdater = new MessageUpdater();
             messageUpdater.setTimeline(txtMessage);
-        }
-        else {
+        } else {
             try {
                 String query1 = "call task_backup (?,?,?)";
                 PreparedStatement statement1 = connection.prepareStatement(query1);

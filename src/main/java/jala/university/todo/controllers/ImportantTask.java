@@ -30,13 +30,12 @@ import static jala.university.todo.Main.getConnection;
 
 public class ImportantTask implements Initializable {
 
-    private boolean taskSelected = false;
     private static final Connection connection = getConnection();
     Task task = Task.getInstance();
     ObservableList<Task> tasksObservableList = FXCollections.observableArrayList();
-
+    private boolean taskSelected = false;
     @FXML
-    private TableColumn<Task,String> id, titleC, descriptionC, categoryC, statusC, creationC, deadC;
+    private TableColumn<Task, String> id, titleC, descriptionC, categoryC, statusC, creationC, deadC;
     @FXML
     private TableView<Task> searchTable;
     @FXML
@@ -50,6 +49,7 @@ public class ImportantTask implements Initializable {
     public void addTask(ActionEvent e) throws IOException {
         changeScene("/views/AddTask.fxml", "Add task", e);
     }
+
     @FXML
     public void dashboardView(ActionEvent e) throws IOException {
         changeScene("/views/Dashboard.fxml", "Dashboard", e);
@@ -67,10 +67,9 @@ public class ImportantTask implements Initializable {
 
     @FXML
     private void editTask(ActionEvent e) throws IOException {
-        if (taskSelected){
+        if (taskSelected) {
             changeScene("/views/EditTask.fxml", "Edit task", e);
-        }
-        else {
+        } else {
             txtMessage.setText("You must select a task to edit it.");
             MessageUpdater messageUpdater = new MessageUpdater();
             messageUpdater.setTimeline(txtMessage);
@@ -80,12 +79,8 @@ public class ImportantTask implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        try {String query = "SELECT u.nameU, t.id, t.nameT, t.descripcion, c.nameC AS category_name, t.statusT, t.expiration_date, t.creation_date " +
-                "FROM task t " +
-                "JOIN toDo td ON t.id = td.id_task " +
-                "JOIN userT u ON td.email = u.email " +
-                "JOIN category c ON t.id_category = c.id " +
-                "WHERE td.email = ? AND (c.nameC = 'Importante' OR t.expiration_date = now() AND c.nameC = 'Importante')";
+        try {
+            String query = "SELECT * FROM importantTask WHERE email = ? AND (category_name = 'Importante' " + "OR expiration_date = now() AND category_name = 'Importante');";
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setString(1, SignIn.idUser);
             ResultSet resultSet = statement.executeQuery();
@@ -98,8 +93,7 @@ public class ImportantTask implements Initializable {
                 String status = resultSet.getString("statusT");
                 String expiration_date = resultSet.getString("expiration_date");
                 String creation_date = resultSet.getString("creation_date");
-                //Populate table
-                tasksObservableList.add(new Task(id,nameT, description, category, status, expiration_date, creation_date));
+                tasksObservableList.add(new Task(id, nameT, description, category, status, expiration_date, creation_date));
                 printName.setText("Hi " + name + ",");
             }
 
@@ -128,12 +122,7 @@ public class ImportantTask implements Initializable {
 
                     String searchKeyword = newValue.trim().toLowerCase();
 
-                    return task.getNameT().toLowerCase().contains(searchKeyword)
-                            || task.getDescription().toLowerCase().contains(searchKeyword)
-                            || task.getCategory().toLowerCase().contains(searchKeyword)
-                            || task.getStatus().toLowerCase().contains(searchKeyword)
-                            || task.getCreation_date().toLowerCase().contains(searchKeyword)
-                            || task.getExpiration_date().toLowerCase().contains(searchKeyword);
+                    return task.getNameT().toLowerCase().contains(searchKeyword) || task.getDescription().toLowerCase().contains(searchKeyword) || task.getCategory().toLowerCase().contains(searchKeyword) || task.getStatus().toLowerCase().contains(searchKeyword) || task.getCreation_date().toLowerCase().contains(searchKeyword) || task.getExpiration_date().toLowerCase().contains(searchKeyword);
                 });
             });
             SortedList<Task> sortedList = new SortedList<>(filteredList);

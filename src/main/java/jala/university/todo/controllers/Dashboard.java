@@ -50,9 +50,7 @@ public class Dashboard implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         try {
 
-            String taskQuery = "SELECT u.nameU, t.id, t.nameT, t.descripcion, c.nameC AS category_name, t.statusT, " +
-                    "t.expiration_date, t.creation_date " + "FROM task t " + "JOIN toDo td ON t.id = td.id_task " +
-                    "JOIN userT u ON td.email = u.email " + "JOIN category c ON t.id_category = c.id " + "WHERE td.email = ?";
+            String taskQuery = "SELECT * FROM viewAllTask WHERE email = ?";
             PreparedStatement statement = connection.prepareStatement(taskQuery);
             statement.setString(1, SignIn.idUser);
             ResultSet resultSet = statement.executeQuery();
@@ -99,12 +97,7 @@ public class Dashboard implements Initializable {
 
                     String searchKeyword = newValue.trim().toLowerCase();
 
-                    return task.getNameT().toLowerCase().contains(searchKeyword)
-                            || task.getDescription().toLowerCase().contains(searchKeyword)
-                            || task.getCategory().toLowerCase().contains(searchKeyword)
-                            || task.getStatus().toLowerCase().contains(searchKeyword)
-                            || task.getCreation_date().toLowerCase().contains(searchKeyword)
-                            || task.getExpiration_date().toLowerCase().contains(searchKeyword);
+                    return task.getNameT().toLowerCase().contains(searchKeyword) || task.getDescription().toLowerCase().contains(searchKeyword) || task.getCategory().toLowerCase().contains(searchKeyword) || task.getStatus().toLowerCase().contains(searchKeyword) || task.getCreation_date().toLowerCase().contains(searchKeyword) || task.getExpiration_date().toLowerCase().contains(searchKeyword);
                 });
             });
 

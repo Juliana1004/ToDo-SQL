@@ -88,7 +88,7 @@ public class AddTask {
             txtMessage.setText("Task added");
             MessageUpdater messageUpdater = new MessageUpdater();
             messageUpdater.setTimeline(txtMessage);
-        }else {
+        } else {
             txtMessage.setText("Task is exist");
             MessageUpdater messageUpdater = new MessageUpdater();
             messageUpdater.setTimeline(txtMessage);

@@ -8,20 +8,21 @@ import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 
 import java.io.IOException;
-import java.sql.*;
+import java.sql.CallableStatement;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.Types;
 import java.util.concurrent.TimeUnit;
 
 import static jala.university.todo.Main.changeScene;
 
 public class SignIn {
-    // Declaración de variables estáticas para la conexión y el control de intentos de inicio de sesión
+    private static final int MAX_LOGIN_ATTEMPTS = 4;
+    private static final long LOCKOUT_DURATION = TimeUnit.HOURS.toMillis(2);
     public static String idUser;
     private static Connection connection;
     private int loginAttempts = 0;
     private long lastLoginAttemptTime = 0;
-    private static final int MAX_LOGIN_ATTEMPTS = 4;
-    private static final long LOCKOUT_DURATION = TimeUnit.HOURS.toMillis(2);
-
     // Declaración de elementos de la interfaz de usuario utilizando la anotación @FXML
     @FXML
     private TextField passwordTextField, emailTextField;
@@ -57,8 +58,8 @@ public class SignIn {
 
         // Manejar el resultado de la autenticación
         if (mensaje.equals("Bienvenido")) {
-            intoApp(actionEvent); // Cambiar a la vista del panel de control
-            resetLoginAttempts(); // Restablecer el contador de intentos de inicio de sesión
+            intoApp(actionEvent);
+            resetLoginAttempts();
         } else {
             txtMessage.setText("Invalid credentials");
             MessageUpdater messageUpdater = new MessageUpdater();
@@ -67,18 +68,15 @@ public class SignIn {
         }
     }
 
-    // Método para cambiar a la vista del panel de control (Dashboard.fxml)
     private void intoApp(ActionEvent event) throws IOException {
         changeScene("/views/Dashboard.fxml", "Dashboard", event);
     }
 
-    // Método para verificar si el usuario está bloqueado temporalmente
     private boolean isUserLockedOut() {
         long currentTime = System.currentTimeMillis();
         return loginAttempts >= MAX_LOGIN_ATTEMPTS && (currentTime - lastLoginAttemptTime) < LOCKOUT_DURATION;
     }
 
-    // Método para registrar un intento fallido de inicio de sesión
     private void recordFailedLoginAttempt() {
         long currentTime = System.currentTimeMillis();
         if ((currentTime - lastLoginAttemptTime) > LOCKOUT_DURATION) {
@@ -89,7 +87,6 @@ public class SignIn {
         lastLoginAttemptTime = currentTime;
     }
 
-    // Método para restablecer el contador de intentos de inicio de sesión
     private void resetLoginAttempts() {
         loginAttempts = 0;
         lastLoginAttemptTime = 0;

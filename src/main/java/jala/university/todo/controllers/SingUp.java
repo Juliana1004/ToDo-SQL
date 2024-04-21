@@ -1,18 +1,13 @@
 package jala.university.todo.controllers;
 
 import jala.university.todo.Main;
-import jala.university.todo.tables.Users;
 import jala.university.todo.utils.MessageUpdater;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.cfg.Configuration;
 
 import java.io.IOException;
 import java.sql.CallableStatement;
@@ -24,7 +19,7 @@ import static jala.university.todo.Main.changeScene;
 
 public class SingUp {
 
-    private static Connection connection = Main.getConnection();
+    private static final Connection connection = Main.getConnection();
     int valid = 0;
     @FXML
     private TextField nameTextField, emailTextField, lastNameTextField;
@@ -37,7 +32,7 @@ public class SingUp {
         changeScene("/views/SignIn.fxml", "Sign In", e);
     }
 
-    public void onSignUpButtonClick() throws SQLException {
+    public void register() throws SQLException {
         if (connection == null) {
             System.out.println("La conexión es nula. Verifica la inicialización.");
             return;
@@ -56,7 +51,7 @@ public class SingUp {
             stmt.setString(3, lastName);
             stmt.setString(4, password);
             stmt.setBoolean(5, userValid);
-            stmt.registerOutParameter(6, Types.VARCHAR); // Parámetro de salida
+            stmt.registerOutParameter(6, Types.VARCHAR);
             stmt.executeUpdate();
             String mensaje = stmt.getString(6);
             Platform.runLater(() -> {
@@ -64,9 +59,20 @@ public class SingUp {
                 MessageUpdater messageUpdater = new MessageUpdater();
                 messageUpdater.setTimeline(txtMessage);
             });
-        }catch (Exception e){
+        } catch (Exception e) {
             System.out.println("Error y revisar");
             e.printStackTrace();
+        }
+    }
+    @FXML
+    private void onSignUpButtonClick() throws SQLException {
+        if (nameTextField.getText().isEmpty() || lastNameTextField.getText().isEmpty() ||
+                emailTextField.getText().isEmpty() || passwordTextField.getOpaqueInsets() == null) {
+            txtMessage.setText("Please fill all the fields");
+            MessageUpdater messageUpdater = new MessageUpdater();
+            messageUpdater.setTimeline(txtMessage);
+        } else {
+            register();
         }
     }
 }

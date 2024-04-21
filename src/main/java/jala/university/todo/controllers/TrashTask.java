@@ -30,14 +30,13 @@ import static jala.university.todo.Main.getConnection;
 
 public class TrashTask implements Initializable {
 
-    private boolean taskSelected = false;
     private static final Connection connection = getConnection();
     Task task = Task.getInstance();
     ObservableList<Task> tasksObservableList = FXCollections.observableArrayList();
     int backUpTask = 0;
-
+    private boolean taskSelected = false;
     @FXML
-    private TableColumn<Task,String> id, titleC, descriptionC, categoryC, statusC, creationC, deadC;
+    private TableColumn<Task, String> id, titleC, descriptionC, categoryC, statusC, creationC, deadC;
     @FXML
     private TableView<Task> searchTable;
     @FXML
@@ -51,6 +50,7 @@ public class TrashTask implements Initializable {
     public void addTask(ActionEvent e) throws IOException {
         changeScene("/views/AddTask.fxml", "Add task", e);
     }
+
     @FXML
     public void dashboardView(ActionEvent e) throws IOException {
         changeScene("/views/Dashboard.fxml", "Dashboard", e);
@@ -68,28 +68,22 @@ public class TrashTask implements Initializable {
 
     @FXML
     private void returnTask(ActionEvent e) throws IOException {
-        if (taskSelected){
+        if (taskSelected) {
             sqlReturn();
             txtMessage.setText("The task returned successfully.");
             MessageUpdater messageUpdater = new MessageUpdater();
             messageUpdater.setTimeline(txtMessage);
-        }
-        else {
+        } else {
             txtMessage.setText("You must select a task to edit it.");
             MessageUpdater messageUpdater = new MessageUpdater();
             messageUpdater.setTimeline(txtMessage);
         }
     }
 
-
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        try {String query = "SELECT t.backup_id, u.nameU, t.id, t.nameT, t.descripcion, c.nameC AS category_name, t.statusT, t.expiration_date, t.creation_date " +
-                "FROM taskBackUp t " +
-                "JOIN toDoBackUp td ON t.id = td.id_taskB " +
-                "JOIN userT u ON td.email = u.email " +
-                "JOIN category c ON t.id_category = c.id " +
-                "WHERE td.email = ?";
+        try {
+            String query = "SELECT * FROM trashTask WHERE email = ?";
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setString(1, SignIn.idUser);
             ResultSet resultSet = statement.executeQuery();
@@ -103,7 +97,7 @@ public class TrashTask implements Initializable {
                 String expiration_date = resultSet.getString("expiration_date");
                 String creation_date = resultSet.getString("creation_date");
                 //Populate table
-                tasksObservableList.add(new Task(id,nameT, description, category, status, expiration_date, creation_date));
+                tasksObservableList.add(new Task(id, nameT, description, category, status, expiration_date, creation_date));
                 printName.setText("Hi " + name + ",");
             }
 
@@ -129,12 +123,7 @@ public class TrashTask implements Initializable {
                         return true; // Mostrar todos
                     }
                     String searchKeyword = newValue.trim().toLowerCase();
-                    return task.getNameT().toLowerCase().contains(searchKeyword)
-                            || task.getDescription().toLowerCase().contains(searchKeyword)
-                            || task.getCategory().toLowerCase().contains(searchKeyword)
-                            || task.getStatus().toLowerCase().contains(searchKeyword)
-                            || task.getCreation_date().toLowerCase().contains(searchKeyword)
-                            || task.getExpiration_date().toLowerCase().contains(searchKeyword);
+                    return task.getNameT().toLowerCase().contains(searchKeyword) || task.getDescription().toLowerCase().contains(searchKeyword) || task.getCategory().toLowerCase().contains(searchKeyword) || task.getStatus().toLowerCase().contains(searchKeyword) || task.getCreation_date().toLowerCase().contains(searchKeyword) || task.getExpiration_date().toLowerCase().contains(searchKeyword);
                 });
             });
             SortedList<Task> sortedList = new SortedList<>(filteredList);
@@ -160,6 +149,7 @@ public class TrashTask implements Initializable {
             }
         });
     }
+
     public void sqlReturn() {
         String sqlIdBackUp = "SELECT backup_id FROM taskBackUp WHERE id = ?";
         String sqlReturn = "CALL moveTaskFromBackup(?, ?,?)";
