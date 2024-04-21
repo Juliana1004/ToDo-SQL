@@ -40,7 +40,7 @@ creation_date date);
 select * from task;
 
 create table taskBackUp (
-backup_id int auto_increment primary key,
+backup_id int auto_increment primary key,    
 id int,
 statusT varchar(30),
 id_category int,
@@ -82,7 +82,7 @@ BEGIN
     SET newPasswordU = OLD.passwordU;
     SET newStatusU = OLD.statusU;
     SET newRegistration_date = OLD.registration_date;
-    INSERT INTO userTBackUp (email, nameU, lastnameU, passwordU, statusU, registration_date)
+    INSERT INTO userTBackUp (email, nameU, lastnameU, passwordU, statusU, registration_date) 
     VALUES (newEmail, newNameU, newLastnameU, newPasswordU, newStatusU, newRegistration_date);
 END //
 DELIMITER ;
@@ -100,12 +100,12 @@ CREATE PROCEDURE register(
 BEGIN
     DECLARE user_existente INT;
     DECLARE registration_date DATE;
-
+    
     SELECT COUNT(*) INTO user_existente FROM userT WHERE email = newEmail;
 
     IF user_existente = 0 THEN
         SET registration_date = NOW();
-        INSERT INTO userT (email, nameU, lastnameU, passwordU, statusU, registration_date)
+        INSERT INTO userT (email, nameU, lastnameU, passwordU, statusU, registration_date) 
         VALUES (newEmail, newNameU, newLastnameU, MD5(passwordU), statusU, registration_date);
         SET mensaje = 'Registrado correctamente';
     ELSE
@@ -203,7 +203,7 @@ BEGIN
         INSERT INTO toDo (email, id_task) VALUES (email, task_Id);
         DELETE td
         FROM toDoBackUp td
-        INNER JOIN taskBackUp t ON td.id_taskB = t.id
+        INNER JOIN taskBackUp t ON td.id_taskB = t.id 
         WHERE td.id_taskB = task_Id AND t.nameT = nameT;
         DELETE FROM taskBackUp WHERE backup_id = p_backupId;
     END IF;
@@ -222,7 +222,7 @@ CREATE PROCEDURE add_task(
     OUT mensaje BOOLEAN
 )
 BEGIN
-    DECLARE task_exist int;
+    DECLARE task_exist int; 
     DECLARE id_task INT;
     SELECT COUNT(*) INTO task_exist FROM task WHERE nameT = p_nameT;
     IF task_exist =0 THEN
@@ -231,11 +231,21 @@ BEGIN
 		SET id_task = LAST_INSERT_ID();
 		INSERT INTO toDo (email, id_task) VALUES (email, id_task);
         SET mensaje=true;
-	ELSE
+	ELSE 
 		SET mensaje=false;
 	END IF;
 END //
 DELIMITER ;
+
+-- Vistas
+create view viewAllTask as SELECT u.nameU, t.id, t.nameT, t.descripcion, c.nameC AS category_name, t.statusT,t.expiration_date, t.creation_date,td.email
+FROM task t JOIN toDo td ON t.id = td.id_task JOIN userT u ON td.email = u.email JOIN category c ON t.id_category = c.id;
+
+create view trashTask as SELECT t.backup_id, u.nameU, t.id, t.nameT, t.descripcion, c.nameC AS category_name, t.statusT, t.expiration_date, t.creation_date,td.email 
+FROM taskBackUp t JOIN toDoBackUp td ON t.id = td.id_taskB JOIN userT u ON td.email = u.email JOIN category c ON t.id_category = c.id;
+
+create view importantTask as SELECT u.nameU, t.id, t.nameT, t.descripcion, c.nameC AS category_name, t.statusT, t.expiration_date, t.creation_date, td.email FROM task t 
+JOIN toDo td ON t.id = td.id_task JOIN userT u ON td.email = u.email JOIN category c ON t.id_category = c.id;
 
 CREATE INDEX idx_email ON userT(email);
 CREATE INDEX idx_id_category ON task(id_category);
