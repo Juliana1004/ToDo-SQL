@@ -148,6 +148,7 @@ public class EditTask {
                 description.setText("");
                 deadline.setValue(null);
                 categoriesComboBox.setValue("");
+                statusComboBox.setValue("");
                 txtMessage.setText("Task deleted");
                 MessageUpdater messageUpdater = new MessageUpdater();
                 messageUpdater.setTimeline(txtMessage);

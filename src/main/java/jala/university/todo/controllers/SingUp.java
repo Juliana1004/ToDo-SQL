@@ -37,7 +37,7 @@ public class SingUp {
             System.out.println("La conexión es nula. Verifica la inicialización.");
             return;
         }
-        boolean userValid = valid <= 4;
+        boolean userValid = valid < 4;
         String name = nameTextField.getText();
         String lastName = lastNameTextField.getText();
         String email = emailTextField.getText();
@@ -67,7 +67,7 @@ public class SingUp {
     @FXML
     private void onSignUpButtonClick() throws SQLException {
         if (nameTextField.getText().isEmpty() || lastNameTextField.getText().isEmpty() ||
-                emailTextField.getText().isEmpty() || passwordTextField.getOpaqueInsets() == null) {
+                emailTextField.getText().isEmpty() || passwordTextField.getText().isEmpty()) {
             txtMessage.setText("Please fill all the fields");
             MessageUpdater messageUpdater = new MessageUpdater();
             messageUpdater.setTimeline(txtMessage);

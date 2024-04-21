@@ -8,12 +8,16 @@ import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.text.Text;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
@@ -70,15 +74,17 @@ public class TrashTask implements Initializable {
     private void returnTask(ActionEvent e) throws IOException {
         if (taskSelected) {
             sqlReturn();
-            txtMessage.setText("The task returned successfully.");
+            txtMessage.setText("The task was successfully restored");
             MessageUpdater messageUpdater = new MessageUpdater();
             messageUpdater.setTimeline(txtMessage);
+            changeScene("/views/TrashTask.fxml", " ", e);
         } else {
-            txtMessage.setText("You must select a task to edit it.");
+            txtMessage.setText("You must select a task to restore it");
             MessageUpdater messageUpdater = new MessageUpdater();
             messageUpdater.setTimeline(txtMessage);
         }
     }
+
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -165,7 +171,7 @@ public class TrashTask implements Initializable {
                 statement1.setString(2, SignIn.idUser);
                 statement1.setString(3, task.getNameT());
                 statement1.executeUpdate();
-                System.out.println("Tarea devuelta exitosamente.");
+                System.out.println("Task restored");
             } else {
                 System.out.println("No se encontró ninguna entrada de respaldo para la tarea seleccionada.");
             }
