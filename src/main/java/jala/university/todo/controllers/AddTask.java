@@ -14,6 +14,9 @@ import javafx.scene.text.Text;
 
 import java.io.IOException;
 import java.sql.*;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 
 import static jala.university.todo.Main.changeScene;
 
@@ -32,10 +35,17 @@ public class AddTask {
 
 
     @FXML
-    private void addTask() throws SQLException {
-        if (description.getText().isEmpty() || deadline.getValue() == null) {
-            System.out.println("Error");
-        } else {
+    private void addTask() throws SQLException, ParseException {
+        if (title.getText().isEmpty()){
+            txtMessage.setText("Please, enter the title of the assignment");
+            MessageUpdater messageUpdater = new MessageUpdater();
+            messageUpdater.setTimeline(txtMessage);
+
+        } else if (categoriesComboBox.getValue() == null) {
+            txtMessage.setText("Please, select a category");
+            MessageUpdater messageUpdater = new MessageUpdater();
+            messageUpdater.setTimeline(txtMessage);
+        } else if (validationsDate()) {
             addTaskDataBase();
         }
     }
@@ -71,8 +81,7 @@ public class AddTask {
         } else {
             categoryId = 0;
         }
-
-        System.out.println("No hay error y llega a la base");
+        
         String sql = "{CALL add_task(?,?,?,?,?,?,?)}";
         CallableStatement stmt = connection.prepareCall(sql);
         stmt.setString(1, status);
@@ -98,5 +107,22 @@ public class AddTask {
     @FXML
     private void returnPage(ActionEvent e) throws IOException {
         changeScene("/views/Dashboard.fxml", "Return Dashboard", e);
+    }
+
+    public boolean validationsDate() {
+        LocalDate date = deadline.getValue();
+        LocalDate now = LocalDate.now();
+        if (date == null) {
+            txtMessage.setText("Please, enter a deadline");
+            MessageUpdater messageUpdater = new MessageUpdater();
+            messageUpdater.setTimeline(txtMessage);
+            return false;
+        } else if (date.isBefore(now)) {
+            txtMessage.setText("Deadline can't be in the past");
+            MessageUpdater messageUpdater = new MessageUpdater();
+            messageUpdater.setTimeline(txtMessage);
+            return false;
+        }
+        return true;
     }
 }
