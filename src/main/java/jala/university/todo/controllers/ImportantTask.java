@@ -140,7 +140,6 @@ public class ImportantTask implements Initializable {
         } catch (SQLException ex) {
             Logger.getLogger(Dashboard.class.getName()).log(Level.SEVERE, null, ex);
             ex.printStackTrace();
-            System.out.println("Fallo en la base de datos-Tabla tasks");
         }
 
         searchTable.setOnMouseClicked(event -> {

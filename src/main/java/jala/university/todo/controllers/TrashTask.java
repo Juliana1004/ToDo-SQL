@@ -138,7 +138,9 @@ public class TrashTask implements Initializable {
                         return true; // Mostrar todos
                     }
                     String searchKeyword = newValue.trim().toLowerCase();
-                    return task.getNameT().toLowerCase().contains(searchKeyword) || task.getDescription().toLowerCase().contains(searchKeyword) || task.getCategory().toLowerCase().contains(searchKeyword) || task.getStatus().toLowerCase().contains(searchKeyword) || task.getCreation_date().toLowerCase().contains(searchKeyword) || task.getExpiration_date().toLowerCase().contains(searchKeyword);
+                    return task.getNameT().toLowerCase().contains(searchKeyword) || task.getDescription().toLowerCase().contains(searchKeyword)
+                            || task.getCategory().toLowerCase().contains(searchKeyword) || task.getStatus().toLowerCase().contains(searchKeyword)
+                            || task.getCreation_date().toLowerCase().contains(searchKeyword) || task.getExpiration_date().toLowerCase().contains(searchKeyword);
                 });
             });
             SortedList<Task> sortedList = new SortedList<>(filteredList);
@@ -147,7 +149,6 @@ public class TrashTask implements Initializable {
         } catch (SQLException ex) {
             Logger.getLogger(Dashboard.class.getName()).log(Level.SEVERE, null, ex);
             ex.printStackTrace();
-            System.out.println("Fallo en la base de datos-Tabla tasks");
         }
 
         searchTable.setOnMouseClicked(event -> {
@@ -180,9 +181,6 @@ public class TrashTask implements Initializable {
                 statement1.setString(2, SignIn.idUser);
                 statement1.setString(3, task.getNameT());
                 statement1.executeUpdate();
-                System.out.println("Task restored");
-            } else {
-                System.out.println("No se encontró ninguna entrada de respaldo para la tarea seleccionada.");
             }
         } catch (SQLException e) {
             e.printStackTrace();

@@ -37,14 +37,9 @@ public class AddTask {
     @FXML
     private void addTask() throws SQLException, ParseException {
         if (title.getText().isEmpty()){
-            txtMessage.setText("Please, enter the title of the assignment");
-            MessageUpdater messageUpdater = new MessageUpdater();
-            messageUpdater.setTimeline(txtMessage);
-
+            setTxtMessage("Please, enter the title of the assignment");
         } else if (categoriesComboBox.getValue() == null) {
-            txtMessage.setText("Please, select a category");
-            MessageUpdater messageUpdater = new MessageUpdater();
-            messageUpdater.setTimeline(txtMessage);
+            setTxtMessage("Please, select a category");
         } else if (validationsDate()) {
             addTaskDataBase();
         }
@@ -94,13 +89,9 @@ public class AddTask {
         stmt.executeUpdate();
 
         if (stmt.getBoolean(7)) {
-            txtMessage.setText("Task added");
-            MessageUpdater messageUpdater = new MessageUpdater();
-            messageUpdater.setTimeline(txtMessage);
+            setTxtMessage("Task added");
         } else {
-            txtMessage.setText("Task is exist");
-            MessageUpdater messageUpdater = new MessageUpdater();
-            messageUpdater.setTimeline(txtMessage);
+            setTxtMessage("Task is exist");
         }
     }
 
@@ -113,16 +104,17 @@ public class AddTask {
         LocalDate date = deadline.getValue();
         LocalDate now = LocalDate.now();
         if (date == null) {
-            txtMessage.setText("Please, enter a deadline");
-            MessageUpdater messageUpdater = new MessageUpdater();
-            messageUpdater.setTimeline(txtMessage);
+            setTxtMessage("Please, enter a deadline");
             return false;
         } else if (date.isBefore(now)) {
-            txtMessage.setText("Deadline can't be in the past");
-            MessageUpdater messageUpdater = new MessageUpdater();
-            messageUpdater.setTimeline(txtMessage);
+            setTxtMessage("Deadline can't be in the past");
             return false;
         }
         return true;
+    }
+    public void setTxtMessage(String message) {
+        txtMessage.setText(message);
+        MessageUpdater messageUpdater = new MessageUpdater();
+        messageUpdater.setTimeline(txtMessage);
     }
 }

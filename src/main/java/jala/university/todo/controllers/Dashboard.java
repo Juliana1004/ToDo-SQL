@@ -105,7 +105,9 @@ public class Dashboard implements Initializable {
 
                     String searchKeyword = newValue.trim().toLowerCase();
 
-                    return task.getNameT().toLowerCase().contains(searchKeyword) || task.getDescription().toLowerCase().contains(searchKeyword) || task.getCategory().toLowerCase().contains(searchKeyword) || task.getStatus().toLowerCase().contains(searchKeyword) || task.getCreation_date().toLowerCase().contains(searchKeyword) || task.getExpiration_date().toLowerCase().contains(searchKeyword);
+                    return task.getNameT().toLowerCase().contains(searchKeyword) || task.getDescription().toLowerCase().contains(searchKeyword)
+                            || task.getCategory().toLowerCase().contains(searchKeyword) || task.getStatus().toLowerCase().contains(searchKeyword)
+                            || task.getCreation_date().toLowerCase().contains(searchKeyword) || task.getExpiration_date().toLowerCase().contains(searchKeyword);
                 });
             });
 
@@ -115,7 +117,6 @@ public class Dashboard implements Initializable {
         } catch (SQLException ex) {
             Logger.getLogger(Dashboard.class.getName()).log(Level.SEVERE, null, ex);
             ex.printStackTrace();
-            System.out.println("Fallo en la base de datos-Tabla tasks");
         }
 
         searchTable.setOnMouseClicked(event -> {

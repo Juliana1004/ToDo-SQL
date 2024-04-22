@@ -60,7 +60,6 @@ public class SingUp {
                 messageUpdater.setTimeline(txtMessage);
             });
         } catch (Exception e) {
-            System.out.println("Error y revisar");
             e.printStackTrace();
         }
     }

@@ -70,9 +70,7 @@ public class EditTask {
 
     public void saveTask() {
         if (title.getText().isEmpty() || deadline.isDisable()) {
-            txtMessage.setText("Nothing to save");
-            MessageUpdater messageUpdater = new MessageUpdater();
-            messageUpdater.setTimeline(txtMessage);
+            setTxtMessage("Nothing to save");
         } else {
             title.setEditable(false);
             description.setEditable(false);
@@ -90,19 +88,22 @@ public class EditTask {
                 fieldDeadline = deadline.getValue().toString();
             }
             try {
-                String query = "UPDATE task SET nameT = ?, descripcion = ?, expiration_date = ?, id_category = ?,statusT = ? WHERE id = ?";
-                PreparedStatement statement = connection.prepareStatement(query);
-                statement.setString(1, fieldTitle);
-                statement.setString(2, fieldDescription);
-                statement.setString(3, fieldDeadline);
-                statement.setInt(4, fieldCategory);
-                statement.setString(5, fieldStatus);
-                statement.setInt(6, id);
-                statement.executeUpdate();
-                statement.close();
-                txtMessage.setText("Task update");
-                MessageUpdater messageUpdater = new MessageUpdater();
-                messageUpdater.setTimeline(txtMessage);
+                if (validationsDate()) {
+                    String query = "UPDATE task SET nameT = ?, descripcion = ?, expiration_date = ?, id_category = ?,statusT = ? WHERE id = ?";
+                    PreparedStatement statement = connection.prepareStatement(query);
+                    statement.setString(1, fieldTitle);
+                    statement.setString(2, fieldDescription);
+                    statement.setString(3, fieldDeadline);
+                    statement.setInt(4, fieldCategory);
+                    statement.setString(5, fieldStatus);
+                    statement.setInt(6, id);
+                    statement.executeUpdate();
+                    statement.close();
+                    txtMessage.setText("Task update");
+                    MessageUpdater messageUpdater = new MessageUpdater();
+                    messageUpdater.setTimeline(txtMessage);
+                }
+
 
             } catch (SQLException ex) {
                 ex.printStackTrace();
@@ -112,9 +113,7 @@ public class EditTask {
 
     public void editTask() {
         if (title.getText().isEmpty()) {
-            txtMessage.setText("Nothing to edit");
-            MessageUpdater messageUpdater = new MessageUpdater();
-            messageUpdater.setTimeline(txtMessage);
+            setTxtMessage("Nothing to edit");
         } else {
             title.setEditable(true);
             description.setEditable(true);
@@ -132,9 +131,7 @@ public class EditTask {
         int id = task.getId();
         String email = SignIn.idUser;
         if (title.getText().isEmpty()) {
-            txtMessage.setText("Nothing to delete");
-            MessageUpdater messageUpdater = new MessageUpdater();
-            messageUpdater.setTimeline(txtMessage);
+            setTxtMessage("Nothing to delete");
         } else {
             try {
                 String query1 = "call task_backup (?,?,?)";
@@ -149,9 +146,7 @@ public class EditTask {
                 deadline.setValue(null);
                 categoriesComboBox.setValue("");
                 statusComboBox.setValue("");
-                txtMessage.setText("Task deleted");
-                MessageUpdater messageUpdater = new MessageUpdater();
-                messageUpdater.setTimeline(txtMessage);
+                setTxtMessage("Task deleted");
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
@@ -171,6 +166,20 @@ public class EditTask {
             ex.printStackTrace();
         }
         return categoryId;
+    }
+    public boolean validationsDate() {
+        LocalDate date = deadline.getValue();
+        LocalDate now = LocalDate.now();
+       if (date.isBefore(now)) {
+            setTxtMessage("Deadline can't be in the past");
+            return false;
+        }
+        return true;
+    }
+    public void setTxtMessage(String message) {
+        txtMessage.setText(message);
+        MessageUpdater messageUpdater = new MessageUpdater();
+        messageUpdater.setTimeline(txtMessage);
     }
 }
 
