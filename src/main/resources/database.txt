@@ -2,24 +2,24 @@ create database to_do;
 use to_do;
 -- drop database to_do;
 create table userT(
-email varchar(100) primary key,
-nameU varchar(200),
-lastnameU varchar(200),
-passwordU varchar(32) not null,
-statusU boolean default (true),
-registration_date date);
+                      email varchar(100) primary key,
+                      nameU varchar(200),
+                      lastnameU varchar(200),
+                      passwordU varchar(32) not null,
+                      statusU boolean default (true),
+                      registration_date date);
 
 create table userTBackUp(
-email varchar(100) primary key,
-nameU varchar(200),
-lastnameU varchar(200),
-passwordU varchar(32) not null,
-statusU boolean,
-registration_date date);
+                            email varchar(100) primary key,
+                            nameU varchar(200),
+                            lastnameU varchar(200),
+                            passwordU varchar(32) not null,
+                            statusU boolean,
+                            registration_date date);
 
 create table category(
-id int auto_increment primary key,
-nameC varchar(30));
+                         id int auto_increment primary key,
+                         nameC varchar(30));
 
 INSERT INTO category (nameC) VALUES ('Trabajo');
 INSERT INTO category (nameC) VALUES ('Estudio');
@@ -28,39 +28,39 @@ INSERT INTO category (nameC) VALUES ('Personal');
 INSERT INTO category (nameC) VALUES ('Importante');
 
 create table task(
-id int auto_increment,
-statusT varchar(30),
-id_category int,
-primary key(id, id_category),
-foreign key (id_category) references category(id),
-nameT varchar(150) not null,
-descripcion text,
-expiration_date date,
-creation_date date);
+                     id int auto_increment,
+                     statusT varchar(30),
+                     id_category int,
+                     primary key(id, id_category),
+                     foreign key (id_category) references category(id),
+                     nameT varchar(150) not null,
+                     descripcion text,
+                     expiration_date date,
+                     creation_date date);
 
 create table taskBackUp (
-backup_id int auto_increment primary key,
-id int,
-statusT varchar(30),
-id_category int,
-nameT varchar(150) not null,
-descripcion text,
-expiration_date date,
-creation_date date
+                            backup_id int auto_increment primary key,
+                            id int,
+                            statusT varchar(30),
+                            id_category int,
+                            nameT varchar(150) not null,
+                            descripcion text,
+                            expiration_date date,
+                            creation_date date
 );
 
 create table toDo(
-email varchar(100),
-id_task int,
-primary key (email, id_task),
-foreign key (email) references userT(email),
-foreign key (id_task) references task(id)
+                     email varchar(100),
+                     id_task int,
+                     primary key (email, id_task),
+                     foreign key (email) references userT(email),
+                     foreign key (id_task) references task(id)
 );
 
 
+DROP TRIGGER IF EXISTS user_trigger_backup;
 -- TRIGGERS Y PROCEDIMIENTOS PARA EL USUARIO
 DELIMITER //
-DROP TRIGGER IF EXISTS user_trigger_backup//
 CREATE TRIGGER user_trigger_backup
     BEFORE DELETE ON userT
     FOR EACH ROW
@@ -85,8 +85,9 @@ END //
 DELIMITER ;
 
 
+DROP PROCEDURE IF EXISTS register;
+
 DELIMITER //
-DROP PROCEDURE IF EXISTS register//
 CREATE PROCEDURE register(
     IN newEmail VARCHAR(100),
     IN newNameU VARCHAR(200),
@@ -113,8 +114,11 @@ END //
 DELIMITER ;
 
 
+DROP PROCEDURE IF EXISTS login;
+
+DROP PROCEDURE IF EXISTS login;
+
 DELIMITER //
-DROP PROCEDURE IF EXISTS login//
 CREATE PROCEDURE login(
     IN p_email VARCHAR(100),
     IN p_passwordU VARCHAR(32),
@@ -126,23 +130,25 @@ BEGIN
     -- Existe usuario con el correo
     SELECT COUNT(*) INTO user_existente FROM userT WHERE email = p_email;
     IF user_existente > 0 THEN
-		SELECT COUNT(*) INTO password_correcta FROM userT WHERE email = p_email AND passwordU = MD5(p_passwordU);
-            IF password_correcta > 0 THEN
-                SET mensaje = 'Bienvenido';
-            ELSE
-                SET mensaje = 'Contraseña incorrecta';
-            END IF;
+        SELECT COUNT(*) INTO password_correcta FROM userT WHERE email = p_email AND passwordU = p_passwordU;
+        IF password_correcta > 0 THEN
+            SET mensaje = 'Bienvenido';
         ELSE
-            SET mensaje = 'Usuario no registrado';
+            SET mensaje = 'Contraseña incorrecta';
         END IF;
+    ELSE
+        SET mensaje = 'Usuario no registrado';
+    END IF;
 END //
 DELIMITER ;
 
 
 
+
 -- TIGGERS Y PROCEDIMIENTOS PARA LAS TAREAS
+DROP TRIGGER IF EXISTS task_trigger_backup;
+
 DELIMITER //
-DROP TRIGGER IF EXISTS task_trigger_backup//
 create trigger task_trigger_backup
     before delete on task
     for each row
@@ -167,9 +173,11 @@ begin
 end //
 DELIMITER ;
 
+
+
 DELIMITER //
 CREATE PROCEDURE moveTaskFromBackup(
-IN p_backupId INT)
+    IN p_backupId INT)
 BEGIN
     DECLARE taskId INT;
     DECLARE task_exist INT;
@@ -188,8 +196,8 @@ BEGIN
     END IF;
 END //
 DELIMITER ;
-DELIMITER //
 
+DELIMITER //
 CREATE PROCEDURE add_task(
     IN p_statusT VARCHAR(30),
     IN p_category INT,
@@ -215,3 +223,61 @@ delete from task where id=2;
 select * from task;
 select * from taskBackUp;
 call moveTaskFromBackup(1);
+
+
+
+DROP PROCEDURE IF EXISTS Bloqueo;
+ --  Verificacion de Usuario Bloqueado.
+DELIMITER //
+
+CREATE PROCEDURE Bloqueo(
+    IN p_email VARCHAR(100),
+    IN p_password VARCHAR(100),
+    OUT estado BOOLEAN
+)
+BEGIN
+    DECLARE user_row_count INT;
+    DECLARE user_attempts INT;
+    DECLARE blocked_until DATETIME;
+    DECLARE user_exists INT;
+
+    SELECT COUNT(*) INTO user_row_count FROM userT WHERE email = p_email;
+
+    IF user_row_count = 0 THEN
+        SET estado = FALSE; -- Usuario no existe, por lo tanto, no está bloqueado
+    ELSE
+        SELECT COUNT(*) INTO user_exists FROM bloqueo_user WHERE email = p_email;
+
+        IF user_exists > 0 THEN
+            SELECT Contador, datatime INTO user_attempts, blocked_until FROM bloqueo_user WHERE email = p_email;
+        ELSE
+            SET user_attempts = 0;
+            SET blocked_until = NULL;
+        END IF;
+
+        IF p_password <> (SELECT passwordU FROM userT WHERE email = p_email) THEN
+            SET user_attempts = user_attempts + 1;
+        ELSE
+            SET user_attempts = 0;
+        END IF;
+
+        IF user_attempts >= 4 THEN
+            SET blocked_until = TIMESTAMPADD(HOUR, 2, NOW()); -- Bloquear durante 2 horas
+            SET user_attempts = 0;
+        END IF;
+
+        IF NOW() < blocked_until THEN
+            SET estado = TRUE; -- Usuario está bloqueado
+        ELSE
+            SET estado = FALSE; -- Usuario no está bloqueado
+        END IF;
+
+        IF user_exists = 0 THEN
+            INSERT INTO bloqueo_user (email, Contador, datatime) VALUES (p_email, user_attempts, blocked_until);
+        ELSE
+            UPDATE bloqueo_user SET Contador = user_attempts, datatime = blocked_until WHERE email = p_email;
+        END IF;
+    END IF;
+END //
+
+DELIMITER ;

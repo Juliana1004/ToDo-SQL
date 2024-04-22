@@ -5,6 +5,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Label?>
 <AnchorPane stylesheets="@../styles/SignUp.css" styleClass="root" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="jala.university.todo.controllers.SingUp">
    <AnchorPane styleClass="leftPane">
       <ImageView fitHeight="118.0" fitWidth="274.0" layoutX="53.0" layoutY="178.0" pickOnBounds="true" preserveRatio="true">
@@ -18,7 +19,8 @@
          <TextField styleClass="textField" layoutX="209.0" layoutY="14.0" prefHeight="43.0" prefWidth="169.0" promptText="Lastname" fx:id="lastNameTextField" />
          <TextField styleClass="textField" layoutX="17.0" layoutY="71.0" prefHeight="43.0" prefWidth="360.0" promptText="Email" fx:id="emailTextField" />
          <PasswordField styleClass="passField" layoutX="17.0" layoutY="128.0" prefHeight="43.0" prefWidth="360.0" promptText="Password" fx:id="passwordTextField"/>
-         <PasswordField styleClass="passField" layoutX="17.0" layoutY="185.0" prefHeight="43.0" prefWidth="360.0" promptText="Confirm your password" />
+         <PasswordField styleClass="passField" layoutX="17.0" layoutY="185.0" prefHeight="43.0" prefWidth="360.0" promptText="Confirm your password" fx:id="passwordConfirmTextField" />
+         <Label fx:id="signupMessage" alignment="CENTER" layoutX="119.0" layoutY="231.0" prefHeight="303.0" prefWidth="171.0" textFill="#d00d0d" />
          <Button styleClass="signUpButton" layoutX="18.0" layoutY="256.0" prefHeight="40.0" prefWidth="360.0" text="Sign Up" mnemonicParsing="false" onAction="#onSignUpButtonClick" />
          <Text id="textOr" layoutX="161.0" layoutY="320.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Or" />
          <Button id="btSingIn" layoutX="177.0" layoutY="303.0" onAction="#signIn" styleClass="signInButton" text="Sign In" mnemonicParsing="false" />
