@@ -80,6 +80,16 @@ public class ImportantTask implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         try {
+
+            String nameQuery = "SELECT * FROM userT WHERE email = ?";
+            PreparedStatement firstStament = connection.prepareStatement(nameQuery);
+            firstStament.setString(1, SignIn.idUser);
+            ResultSet firstResultSet = firstStament.executeQuery();
+            if (firstResultSet.next()) {
+                String name = firstResultSet.getString("nameU");
+                printName.setText("Hi " + name + ",");
+            }
+
             String query = "SELECT * FROM importantTask WHERE email = ? AND (category_name = 'Importante' " + "OR expiration_date = now() AND category_name = 'Importante');";
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setString(1, SignIn.idUser);
@@ -94,7 +104,6 @@ public class ImportantTask implements Initializable {
                 String expiration_date = resultSet.getString("expiration_date");
                 String creation_date = resultSet.getString("creation_date");
                 tasksObservableList.add(new Task(id, nameT, description, category, status, expiration_date, creation_date));
-                printName.setText("Hi " + name + ",");
             }
 
             id.setCellValueFactory(new PropertyValueFactory<>("id"));

@@ -50,24 +50,32 @@ public class Dashboard implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         try {
 
+            String nameQuery = "SELECT * FROM userT WHERE email = ?";
+            PreparedStatement firstStament = connection.prepareStatement(nameQuery);
+            firstStament.setString(1, SignIn.idUser);
+            ResultSet firstResultSet = firstStament.executeQuery();
+            if (firstResultSet.next()) {
+                String name = firstResultSet.getString("nameU");
+                printName.setText("Hi " + name + ",");
+            }
+
             String taskQuery = "SELECT * FROM viewAllTask WHERE email = ?";
-            PreparedStatement statement = connection.prepareStatement(taskQuery);
-            statement.setString(1, SignIn.idUser);
-            ResultSet resultSet = statement.executeQuery();
+            PreparedStatement secondStatement = connection.prepareStatement(taskQuery);
+            secondStatement.setString(1, SignIn.idUser);
+            ResultSet secondResultSet = secondStatement.executeQuery();
 
-            while (resultSet.next()) {
+            while (secondResultSet.next()) {
 
-                String name = resultSet.getString("nameU");
-                int id = resultSet.getInt("id");
-                String nameT = resultSet.getString("nameT");
-                String description = resultSet.getString("descripcion");
-                String category = resultSet.getString("category_name");
-                String status = resultSet.getString("statusT");
-                String expiration_date = resultSet.getString("expiration_date");
-                String creation_date = resultSet.getString("creation_date");
+                String name = secondResultSet.getString("nameU");
+                int id = secondResultSet.getInt("id");
+                String nameT = secondResultSet.getString("nameT");
+                String description = secondResultSet.getString("descripcion");
+                String category = secondResultSet.getString("category_name");
+                String status = secondResultSet.getString("statusT");
+                String expiration_date = secondResultSet.getString("expiration_date");
+                String creation_date = secondResultSet.getString("creation_date");
                 //Populate table
                 tasksObservableList.add(new Task(id, nameT, description, category, status, expiration_date, creation_date));
-                printName.setText("Hi " + name + ",");
             }
 
 

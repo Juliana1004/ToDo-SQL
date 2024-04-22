@@ -76,7 +76,7 @@
          </graphic>
       </Button>
       <Text layoutX="402.0" layoutY="115.0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="titleText" text="These are your assigments" textAlignment="CENTER" />
-      <Text fx:id="txtMessage" layoutX="680.0" layoutY="223.0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textField" textAlignment="CENTER" wrappingWidth="237.4208984375" />
+      <Text fx:id="txtMessage" fill="#d70000" layoutX="672.0" layoutY="223.0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textField" textAlignment="CENTER" wrappingWidth="250.4208984375" />
       <Text fx:id="printName" layoutX="496.0" layoutY="79.0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="titleText" textAlignment="CENTER" wrappingWidth="178.9912109375" />
       <Button layoutX="81.0" layoutY="412.0" mnemonicParsing="false" prefHeight="49.0" prefWidth="61.0" style="-fx-background-color: #007AF5; -fx-border-color: black;">
          <graphic>
