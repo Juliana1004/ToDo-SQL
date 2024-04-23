@@ -48,3 +48,8 @@
 .signInButton:hover {
     -fx-underline: true;
 }
+
+.textIcons {
+    -fx-font-size: 14;
+    -fx-prompt-text-fill: #7e7e7e;
+}

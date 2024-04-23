@@ -7,6 +7,7 @@ module jala.university.todo {
     requires org.hibernate.orm.core;
     requires jakarta.persistence;
     requires java.naming;
+    requires java.desktop;
 
     opens  jala.university.todo to org.hibernate.orm.core;
     opens jala.university.todo.controllers to javafx.fxml;

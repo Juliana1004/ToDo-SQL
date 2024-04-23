@@ -2,59 +2,85 @@ package jala.university.todo.tables;
 
 // Definición de la clase Task
 public class Task {
+    private static Task instance;
+    private int id;
+    private String nameT;
+    private String description;
+    private String category;
+    private String status;
+    private String expiration_date;
+    private String creation_date;
 
-    // Atributos privados que representan los datos de la tarea
-    private String nameT; // Nombre de la tarea
-    private String description; // Descripción de la tarea
-    private String expiration_date; // Fecha de vencimiento de la tarea
-    private String creation_date; // Fecha de creación de la tarea
+    public Task() {
 
-    // Constructor de la clase Task
-    public Task(String nameT, String description, String expiration_date, String creation_date) {
-        // Inicialización de los atributos con los valores proporcionados
+    }
+
+    public Task(int id, String nameT, String description, String category, String status, String expiration_date, String creation_date) {
+        this.id = id;
         this.nameT = nameT;
         this.description = description;
+        this.category = category;
+        this.status = status;
         this.expiration_date = expiration_date;
         this.creation_date = creation_date;
     }
 
-    // Método getter para obtener el nombre de la tarea
+    public static Task getInstance() {
+        if (instance == null) {
+            instance = new Task();
+        }
+        return instance;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public String getNameT() {
         return nameT;
     }
 
-    // Método setter para establecer el nombre de la tarea
     public void setNameT(String nameT) {
         this.nameT = nameT;
     }
 
-    // Método getter para obtener la descripción de la tarea
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
     public String getDescription() {
         return description;
     }
 
-    // Método setter para establecer la descripción de la tarea
     public void setDescription(String description) {
         this.description = description;
     }
 
-    // Método getter para obtener la fecha de vencimiento de la tarea
     public String getExpiration_date() {
         return expiration_date;
     }
 
-    // Método setter para establecer la fecha de vencimiento de la tarea
     public void setExpiration_date(String expiration_date) {
         this.expiration_date = expiration_date;
     }
 
-    // Método getter para obtener la fecha de creación de la tarea
     public String getCreation_date() {
         return creation_date;
-    }
-
-    // Método setter para establecer la fecha de creación de la tarea
-    public void setCreation_date(String creation_date) {
-        this.creation_date = creation_date;
     }
 }

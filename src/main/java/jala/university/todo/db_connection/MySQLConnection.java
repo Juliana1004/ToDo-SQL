@@ -1,4 +1,5 @@
 package jala.university.todo.db_connection;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 
@@ -12,7 +13,7 @@ public class MySQLConnection implements DatabaseConnection<Connection> {
             Class.forName("com.mysql.cj.jdbc.Driver");
             String dbURL = "jdbc:mysql://localhost:3306/" + dbName;
             String dbUsername = "root";
-            String dbPassword = "Nata1922.";
+            String dbPassword = "root";
             connection = DriverManager.getConnection(dbURL, dbUsername, dbPassword);
             System.out.println("Connection successful");
         } catch (Exception ex) {

@@ -1,59 +1,70 @@
 package jala.university.todo.controllers;
 
 import jala.university.todo.Main;
+import jala.university.todo.utils.MessageUpdater;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.text.Text;
 
 import java.io.IOException;
 import java.sql.*;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 
 import static jala.university.todo.Main.changeScene;
 
 public class AddTask {
-    private static Connection connection = Main.getConnection();
+    private static final Connection connection = Main.getConnection();
     @FXML
-    private TextField Description;
+    private TextField title;
     @FXML
-    private TextArea DetailsArea;
+    private TextArea description;
     @FXML
-    private DatePicker Deadline;
+    private DatePicker deadline;
     @FXML
     private ComboBox<String> categoriesComboBox;
+    @FXML
+    private Text txtMessage;
 
 
     @FXML
-    private void onAddTaskButtonClick() throws SQLException {
-        if (DetailsArea.getText().isEmpty() || Deadline.getValue() == null) {
-            System.out.println("Error");
-        } else {
+    private void addTask() throws SQLException, ParseException {
+        if (title.getText().isEmpty()){
+            setTxtMessage("Please, enter the title of the assignment");
+        } else if (categoriesComboBox.getValue() == null) {
+            setTxtMessage("Please, select a category");
+        } else if (validationsDate()) {
             addTaskDataBase();
         }
     }
+
     @FXML
-    public void initialize() throws SQLException{
+    public void initialize() throws SQLException {
         // Crear una lista observable de elementos para el ComboBox
         ObservableList<String> categoriesList = FXCollections.observableArrayList();
         PreparedStatement stmt = connection.prepareStatement("SELECT nameC FROM category");
         ResultSet rs = stmt.executeQuery();
-        while (rs.next())   {
+        while (rs.next()) {
             String category = rs.getString("nameC");
             categoriesList.add(category);
         }
-
-        // Establecer la lista de elementos en el ComboBox
         categoriesComboBox.setItems(categoriesList);
     }
 
     public void addTaskDataBase() throws SQLException {
-        String name = DetailsArea.getText();
-        if (Description.getText().isEmpty()) {
-            Description.setText(" ");
+        String name = description.getText();
+        if (title.getText().isEmpty()) {
+            title.setText(" ");
         }
-        String description = Description.getText();
-        String deadline = Deadline.getValue().toString();
+        String description = title.getText();
+        String deadline = this.deadline.getValue().toString();
         String category = categoriesComboBox.getSelectionModel().getSelectedItem();
         String status = "Pendiente";
         PreparedStatement stmt1 = connection.prepareStatement("SELECT id FROM category WHERE nameC = ?");
@@ -65,17 +76,45 @@ public class AddTask {
         } else {
             categoryId = 0;
         }
-        String sql = "{CALL add_task(?,?,?,?,?)}";
+
+        String sql = "{CALL add_task(?,?,?,?,?,?,?)}";
         CallableStatement stmt = connection.prepareCall(sql);
         stmt.setString(1, status);
         stmt.setString(2, String.valueOf(categoryId));
         stmt.setString(3, description);
         stmt.setString(4, name);
         stmt.setString(5, deadline);
+        stmt.setString(6, SignIn.idUser);
+        stmt.registerOutParameter(7, Types.BOOLEAN);
         stmt.executeUpdate();
+
+        if (stmt.getBoolean(7)) {
+            setTxtMessage("Task added");
+        } else {
+            setTxtMessage("Task is exist");
+        }
     }
-    public void exitSession(ActionEvent e) throws IOException {
+
+    @FXML
+    private void returnPage(ActionEvent e) throws IOException {
         changeScene("/views/Dashboard.fxml", "Return Dashboard", e);
     }
-}
 
+    public boolean validationsDate() {
+        LocalDate date = deadline.getValue();
+        LocalDate now = LocalDate.now();
+        if (date == null) {
+            setTxtMessage("Please, enter a deadline");
+            return false;
+        } else if (date.isBefore(now)) {
+            setTxtMessage("Deadline can't be in the past");
+            return false;
+        }
+        return true;
+    }
+    public void setTxtMessage(String message) {
+        txtMessage.setText(message);
+        MessageUpdater messageUpdater = new MessageUpdater();
+        messageUpdater.setTimeline(txtMessage);
+    }
+}
