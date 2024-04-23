@@ -28,12 +28,12 @@
          <TextField fx:id="lastNameTextField" layoutX="209.0" layoutY="14.0" prefHeight="43.0" prefWidth="169.0" promptText="Lastname" styleClass="textField" />
          <TextField fx:id="emailTextField" layoutX="17.0" layoutY="71.0" prefHeight="43.0" prefWidth="360.0" promptText="Email" styleClass="textField" />
          <PasswordField fx:id="passwordTextField" layoutX="17.0" layoutY="128.0" prefHeight="43.0" prefWidth="360.0" promptText="Password" styleClass="passField" />
-         <PasswordField layoutX="17.0" layoutY="185.0" prefHeight="43.0" prefWidth="360.0" promptText="Confirm your password" styleClass="passField" />
+         <PasswordField fx:id="passwordConfirmTextField" layoutX="17.0" layoutY="185.0" prefHeight="43.0" prefWidth="360.0" promptText="Confirm your password" styleClass="passField" />
 
          <Button layoutX="18.0" layoutY="256.0" mnemonicParsing="false" onAction="#onSignUpButtonClick" prefHeight="40.0" prefWidth="360.0" styleClass="signUpButton" text="Sign Up" />
          <Button id="btSingIn" layoutX="178.0" layoutY="306.0" mnemonicParsing="false" onAction="#signIn" styleClass="signInButton" text="Sign In" />
          <Text layoutX="161.0" layoutY="324.0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textField" text="Or" />
-         <Text fx:id="txtMessage" fill="#c60101" layoutX="97.0" layoutY="355.0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textIcons" textAlignment="CENTER" wrappingWidth="201.166015625" />
+         <Text fx:id="txtMessage" fill="#c60101" layoutX="17.0" layoutY="353.0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textIcons" textAlignment="CENTER" wrappingWidth="360.0" />
       </AnchorPane>
    </AnchorPane>
 </AnchorPane>
