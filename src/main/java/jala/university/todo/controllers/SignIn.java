@@ -37,7 +37,7 @@ public class SignIn {
 
     public void onSignInButtonClick(ActionEvent actionEvent) throws SQLException, IOException {
         if (emailTextField.getText().isEmpty() || passwordTextField.getText().isEmpty()) {
-            signingMessage.setText("Error Por favor, complete todos los campos.");
+            signingMessage.setText("Por favor, complete todos los campos.");
             return;
         }
 
@@ -61,10 +61,9 @@ public class SignIn {
         }
 
         if ("Bienvenido".equals(mensaje)) {
-            clear();
+            idUser = email;
             intoApp(actionEvent);
         } else {
-            clear();
             signingMessage.setText(mensaje);
         }
     }
