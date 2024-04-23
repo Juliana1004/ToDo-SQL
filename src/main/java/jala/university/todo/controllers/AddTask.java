@@ -15,7 +15,6 @@ import javafx.scene.text.Text;
 import java.io.IOException;
 import java.sql.*;
 import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 
 import static jala.university.todo.Main.changeScene;
@@ -63,12 +62,12 @@ public class AddTask {
         if (title.getText().isEmpty()) {
             title.setText(" ");
         }
-        String description = title.getText();
-        String deadline = this.deadline.getValue().toString();
-        String category = categoriesComboBox.getSelectionModel().getSelectedItem();
+        String descriptionInput = title.getText();
+        String deadlineInput = this.deadline.getValue().toString();
+        String categoryInput = categoriesComboBox.getSelectionModel().getSelectedItem();
         String status = "Pendiente";
         PreparedStatement stmt1 = connection.prepareStatement("SELECT id FROM category WHERE nameC = ?");
-        stmt1.setString(1, category);
+        stmt1.setString(1, categoryInput);
         ResultSet rs1 = stmt1.executeQuery();
         int categoryId;
         if (rs1.next()) {
@@ -81,15 +80,20 @@ public class AddTask {
         CallableStatement stmt = connection.prepareCall(sql);
         stmt.setString(1, status);
         stmt.setString(2, String.valueOf(categoryId));
-        stmt.setString(3, description);
+        stmt.setString(3, descriptionInput);
         stmt.setString(4, name);
-        stmt.setString(5, deadline);
+        stmt.setString(5, deadlineInput);
         stmt.setString(6, SignIn.idUser);
         stmt.registerOutParameter(7, Types.BOOLEAN);
         stmt.executeUpdate();
 
         if (stmt.getBoolean(7)) {
+            title.setText("");
+            description.setText("");
+            deadline.setValue(null);
+            categoriesComboBox.setValue("");
             setTxtMessage("Task added");
+
         } else {
             setTxtMessage("Task is exist");
         }
