@@ -40,7 +40,7 @@ creation_date date);
 select * from task;
 
 create table taskBackUp (
-backup_id int auto_increment primary key,    
+backup_id int auto_increment primary key,
 id int,
 statusT varchar(30),
 id_category int,
@@ -82,13 +82,13 @@ BEGIN
     SET newPasswordU = OLD.passwordU;
     SET newStatusU = OLD.statusU;
     SET newRegistration_date = OLD.registration_date;
-    INSERT INTO userTBackUp (email, nameU, lastnameU, passwordU, statusU, registration_date) 
+    INSERT INTO userTBackUp (email, nameU, lastnameU, passwordU, statusU, registration_date)
     VALUES (newEmail, newNameU, newLastnameU, newPasswordU, newStatusU, newRegistration_date);
 END //
 DELIMITER ;
+DROP PROCEDURE IF EXISTS register;
 
 DELIMITER //
-DROP PROCEDURE IF EXISTS register//
 CREATE PROCEDURE register(
     IN newEmail VARCHAR(100),
     IN newNameU VARCHAR(200),
@@ -100,22 +100,22 @@ CREATE PROCEDURE register(
 BEGIN
     DECLARE user_existente INT;
     DECLARE registration_date DATE;
-    
+
     SELECT COUNT(*) INTO user_existente FROM userT WHERE email = newEmail;
 
     IF user_existente = 0 THEN
         SET registration_date = NOW();
-        INSERT INTO userT (email, nameU, lastnameU, passwordU, statusU, registration_date) 
+        INSERT INTO userT (email, nameU, lastnameU, passwordU, statusU, registration_date)
         VALUES (newEmail, newNameU, newLastnameU, MD5(passwordU), statusU, registration_date);
-        SET mensaje = 'Registrado correctamente';
+        SET mensaje = 'Se ha registrado correctamente';
     ELSE
-        SET mensaje = 'El correo ya esta registrado';
+        SET mensaje = 'El correo o usuario ya se encuentra registrado';
     END IF;
 END //
 DELIMITER ;
+DROP PROCEDURE IF EXISTS login;
 
 DELIMITER //
-DROP PROCEDURE IF EXISTS login//
 CREATE PROCEDURE login(
     IN p_email VARCHAR(100),
     IN p_passwordU VARCHAR(32),
@@ -124,19 +124,21 @@ CREATE PROCEDURE login(
 BEGIN
     DECLARE user_existente INT;
     DECLARE password_correcta INT;
+    -- Existe usuario con el correo
     SELECT COUNT(*) INTO user_existente FROM userT WHERE email = p_email;
     IF user_existente > 0 THEN
-		SELECT COUNT(*) INTO password_correcta FROM userT WHERE email = p_email AND passwordU = MD5(p_passwordU);
-            IF password_correcta > 0 THEN
-                SET mensaje = 'Bienvenido';
-            ELSE
-                SET mensaje = 'Contraseña incorrecta';
-            END IF;
+        SELECT COUNT(*) INTO password_correcta FROM userT WHERE email = p_email AND passwordU = p_passwordU;
+        IF password_correcta > 0 THEN
+            SET mensaje = 'Bienvenido';
         ELSE
-            SET mensaje = 'Usuario no registrado';
+            SET mensaje = 'Contraseña incorrecta';
         END IF;
+    ELSE
+        SET mensaje = 'Usuario no registrado';
+    END IF;
 END //
 DELIMITER ;
+
 
 -- TIGGERS Y PROCEDIMIENTOS PARA LAS TAREAS
 DELIMITER //
@@ -203,7 +205,7 @@ BEGIN
         INSERT INTO toDo (email, id_task) VALUES (email, task_Id);
         DELETE td
         FROM toDoBackUp td
-        INNER JOIN taskBackUp t ON td.id_taskB = t.id 
+        INNER JOIN taskBackUp t ON td.id_taskB = t.id
         WHERE td.id_taskB = task_Id AND t.nameT = nameT;
         DELETE FROM taskBackUp WHERE backup_id = p_backupId;
     END IF;
@@ -222,7 +224,7 @@ CREATE PROCEDURE add_task(
     OUT mensaje BOOLEAN
 )
 BEGIN
-    DECLARE task_exist int; 
+    DECLARE task_exist int;
     DECLARE id_task INT;
     SELECT COUNT(*) INTO task_exist FROM task WHERE nameT = p_nameT;
     IF task_exist =0 THEN
@@ -231,23 +233,88 @@ BEGIN
 		SET id_task = LAST_INSERT_ID();
 		INSERT INTO toDo (email, id_task) VALUES (email, id_task);
         SET mensaje=true;
-	ELSE 
+	ELSE
 		SET mensaje=false;
 	END IF;
 END //
 DELIMITER ;
 
+
+
+
+DROP PROCEDURE IF EXISTS Bloqueo;
+--  Verificacion de Usuario Bloqueado.
+DELIMITER //
+
+CREATE PROCEDURE Bloqueo(
+    IN p_email VARCHAR(100),
+    IN p_password VARCHAR(100),
+    OUT estado BOOLEAN
+)
+BEGIN
+    DECLARE user_row_count INT;
+    DECLARE user_attempts INT;
+    DECLARE blocked_until DATETIME;
+    DECLARE user_exists INT;
+
+    SELECT COUNT(*) INTO user_row_count FROM userT WHERE email = p_email;
+
+    IF user_row_count = 0 THEN
+        SET estado = FALSE; -- Usuario no existe, por lo tanto, no está bloqueado
+    ELSE
+        SELECT COUNT(*) INTO user_exists FROM bloqueo_user WHERE email = p_email;
+
+        IF user_exists > 0 THEN
+            SELECT Contador, datatime INTO user_attempts, blocked_until FROM bloqueo_user WHERE email = p_email;
+        ELSE
+            SET user_attempts = 0;
+            SET blocked_until = NULL;
+        END IF;
+
+        IF p_password <> (SELECT passwordU FROM userT WHERE email = p_email) THEN
+            SET user_attempts = user_attempts + 1;
+        ELSE
+            SET user_attempts = 0;
+        END IF;
+
+        IF user_attempts >= 4 THEN
+            SET blocked_until = TIMESTAMPADD(HOUR, 2, NOW()); -- Bloquear durante 2 horas
+            SET user_attempts = 0;
+        END IF;
+
+        IF NOW() < blocked_until THEN
+            SET estado = TRUE; -- Usuario está bloqueado
+        ELSE
+            SET estado = FALSE; -- Usuario no está bloqueado
+        END IF;
+
+        IF user_exists = 0 THEN
+            INSERT INTO bloqueo_user (email, Contador, datatime) VALUES (p_email, user_attempts, blocked_until);
+        ELSE
+            UPDATE bloqueo_user SET Contador = user_attempts, datatime = blocked_until WHERE email = p_email;
+        END IF;
+    END IF;
+END //
+
+DELIMITER ;
+
+
+
 -- Vistas
 create view viewAllTask as SELECT u.nameU, t.id, t.nameT, t.descripcion, c.nameC AS category_name, t.statusT,t.expiration_date, t.creation_date,td.email
-FROM task t JOIN toDo td ON t.id = td.id_task JOIN userT u ON td.email = u.email JOIN category c ON t.id_category = c.id;
+                           FROM task t JOIN toDo td ON t.id = td.id_task JOIN userT u ON td.email = u.email JOIN category c ON t.id_category = c.id;
 
-create view trashTask as SELECT t.backup_id, u.nameU, t.id, t.nameT, t.descripcion, c.nameC AS category_name, t.statusT, t.expiration_date, t.creation_date,td.email 
-FROM taskBackUp t JOIN toDoBackUp td ON t.id = td.id_taskB JOIN userT u ON td.email = u.email JOIN category c ON t.id_category = c.id;
+create view trashTask as SELECT t.backup_id, u.nameU, t.id, t.nameT, t.descripcion, c.nameC AS category_name, t.statusT, t.expiration_date, t.creation_date,td.email
+                         FROM taskBackUp t JOIN toDoBackUp td ON t.id = td.id_taskB JOIN userT u ON td.email = u.email JOIN category c ON t.id_category = c.id;
 
-create view importantTask as SELECT u.nameU, t.id, t.nameT, t.descripcion, c.nameC AS category_name, t.statusT, t.expiration_date, t.creation_date, td.email FROM task t 
-JOIN toDo td ON t.id = td.id_task JOIN userT u ON td.email = u.email JOIN category c ON t.id_category = c.id;
+create view importantTask as SELECT u.nameU, t.id, t.nameT, t.descripcion, c.nameC AS category_name, t.statusT, t.expiration_date, t.creation_date, td.email FROM task t
+                                                                                                                                                                      JOIN toDo td ON t.id = td.id_task JOIN userT u ON td.email = u.email JOIN category c ON t.id_category = c.id;
 
 CREATE INDEX idx_email ON userT(email);
 CREATE INDEX idx_id_category ON task(id_category);
 CREATE INDEX idx_dead_line ON task(expiration_date);
 CREATE INDEX idx_name ON task(nameT);
+
+
+
+
