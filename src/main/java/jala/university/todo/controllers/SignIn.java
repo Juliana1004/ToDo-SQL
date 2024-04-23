@@ -1,10 +1,11 @@
 package jala.university.todo.controllers;
 
 import jala.university.todo.Main;
+import jala.university.todo.utils.MessageUpdater;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.text.Text;
 
 import java.io.IOException;
 import java.math.BigInteger;
@@ -24,7 +25,7 @@ public class SignIn {
     @FXML
     private TextField passwordTextField, emailTextField;
     @FXML
-    private Label signingMessage;
+    private Text txtMessage;
 
     public void clear() {
         passwordTextField.clear();
@@ -37,7 +38,7 @@ public class SignIn {
 
     public void onSignInButtonClick(ActionEvent actionEvent) throws SQLException, IOException {
         if (emailTextField.getText().isEmpty() || passwordTextField.getText().isEmpty()) {
-            signingMessage.setText("Por favor, complete todos los campos.");
+            setTxtMessage("Please complete all fields.");
             return;
         }
 
@@ -56,7 +57,7 @@ public class SignIn {
         String mensaje = stmt.getString(3);
 
         if (bloqueo) {
-            signingMessage.setText("Su cuenta está bloqueada temporalmente. Intente nuevamente en 2 horas.");
+            setTxtMessage("Your account is temporarily blocked. Please try again in 2 hours.");
             return;
         }
 
@@ -64,7 +65,7 @@ public class SignIn {
             idUser = email;
             intoApp(actionEvent);
         } else {
-            signingMessage.setText(mensaje);
+            setTxtMessage(mensaje);
         }
     }
 
@@ -97,4 +98,12 @@ public class SignIn {
             throw new RuntimeException(e);
         }
     }
+
+    public void setTxtMessage(String message) {
+        txtMessage.setText(message);
+        MessageUpdater messageUpdater = new MessageUpdater();
+        messageUpdater.setTimeline(txtMessage);
+    }
+
+
 }

@@ -70,7 +70,7 @@ public class EditTask {
 
     public void saveTask() {
         if (title.getText().isEmpty() || deadline.isDisable()) {
-            setTxtMessage("Nothing to save");
+            setTxtMessage("Nothing to save.");
         } else {
             title.setEditable(false);
             description.setEditable(false);
@@ -99,9 +99,7 @@ public class EditTask {
                     statement.setInt(6, id);
                     statement.executeUpdate();
                     statement.close();
-                    txtMessage.setText("Task update");
-                    MessageUpdater messageUpdater = new MessageUpdater();
-                    messageUpdater.setTimeline(txtMessage);
+                    setTxtMessage("Task update.");
                 }
 
 
@@ -131,7 +129,7 @@ public class EditTask {
         int id = task.getId();
         String email = SignIn.idUser;
         if (title.getText().isEmpty()) {
-            setTxtMessage("Nothing to delete");
+            setTxtMessage("Nothing to delete.");
         } else {
             try {
                 String query1 = "call task_backup (?,?,?)";
@@ -152,6 +150,7 @@ public class EditTask {
             }
         }
     }
+
     private int categoryId() {
         int categoryId = 0;
         String category = categoriesComboBox.getValue();
@@ -167,15 +166,17 @@ public class EditTask {
         }
         return categoryId;
     }
+
     public boolean validationsDate() {
         LocalDate date = deadline.getValue();
         LocalDate now = LocalDate.now();
-       if (date.isBefore(now)) {
-            setTxtMessage("Deadline can't be in the past");
+        if (date.isBefore(now)) {
+            setTxtMessage("Deadline can't be in the past.");
             return false;
         }
         return true;
     }
+
     public void setTxtMessage(String message) {
         txtMessage.setText(message);
         MessageUpdater messageUpdater = new MessageUpdater();

@@ -36,9 +36,9 @@ public class AddTask {
     @FXML
     private void addTask() throws SQLException, ParseException {
         if (title.getText().isEmpty()){
-            setTxtMessage("Please, enter the title of the assignment");
+            setTxtMessage("Please, enter the title of the assignment.");
         } else if (categoriesComboBox.getValue() == null) {
-            setTxtMessage("Please, select a category");
+            setTxtMessage("Please, select a category.");
         } else if (validationsDate()) {
             addTaskDataBase();
         }
@@ -92,10 +92,10 @@ public class AddTask {
             description.setText("");
             deadline.setValue(null);
             categoriesComboBox.setValue("");
-            setTxtMessage("Task added");
+            setTxtMessage("Task added.");
 
         } else {
-            setTxtMessage("Task is exist");
+            setTxtMessage("Task already exists.");
         }
     }
 
@@ -108,14 +108,15 @@ public class AddTask {
         LocalDate date = deadline.getValue();
         LocalDate now = LocalDate.now();
         if (date == null) {
-            setTxtMessage("Please, enter a deadline");
+            setTxtMessage("Please, enter a deadline.");
             return false;
         } else if (date.isBefore(now)) {
-            setTxtMessage("Deadline can't be in the past");
+            setTxtMessage("Deadline can't be in the past.");
             return false;
         }
         return true;
     }
+
     public void setTxtMessage(String message) {
         txtMessage.setText(message);
         MessageUpdater messageUpdater = new MessageUpdater();

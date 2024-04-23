@@ -1,13 +1,15 @@
 package jala.university.todo.controllers;
 
 import jala.university.todo.Main;
+import jala.university.todo.utils.MessageUpdater;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.text.Text;
+
 import java.io.IOException;
 import java.sql.CallableStatement;
 import java.sql.Connection;
-import java.sql.SQLException;
 import java.util.regex.Pattern;
 
 import static jala.university.todo.Main.changeScene;
@@ -20,7 +22,7 @@ public class SingUp {
     @FXML
     private PasswordField passwordTextField, passwordConfirmTextField;
     @FXML
-    private Label signupMessage;
+    private Text txtMessage;
 
 
     public void signIn(ActionEvent e) throws IOException {
@@ -28,13 +30,12 @@ public class SingUp {
     }
 
 
-    public void onSignUpButtonClick() throws SQLException {
+    public void onSignUpButtonClick() {
         // Verificar si los campos están vacíos
         if (nameTextField.getText().isEmpty() || lastNameTextField.getText().isEmpty() ||
                 emailTextField.getText().isEmpty() || passwordTextField.getText().isEmpty() ||
-                passwordConfirmTextField.getText().isEmpty())
-        {
-            signupMessage.setText("Error Todos los campos son obligatorios.");
+                passwordConfirmTextField.getText().isEmpty()) {
+            setTxtMessage("All fields are required fields.");
             return;
         }
 
@@ -50,23 +51,23 @@ public class SingUp {
         // Validar que el nombre y apellido no contengan números
         if (!isValidName(name)) {
             clear();
-            signupMessage.setText("Error El nombre no debe contener números.");
+            setTxtMessage("The name must not contain numbers.");
             return;
         }
         if (!isValidName(lastName)) {
             clear();
-            signupMessage.setText("Error El apellido no debe contener números.");
+            setTxtMessage("The surname must not contain numbers.");
             return;
         }
         // Validar el formato del correo electrónico
         if (!isValidEmail(email)) {
             clear();
-            signupMessage.setText("Error Formato de correo electrónico inválido. Por favor, utilice una dirección de correo electrónico válida.");
+            setTxtMessage("Use a valid e-mail address.");
             return;
         }
-        if(!confirmPassword.equals(password)) {
+        if (!confirmPassword.equals(password)) {
             clear();
-            signupMessage.setText("Las contraseñas no coinciden. Por favor, inténtelo de nuevo.");
+            setTxtMessage("Passwords do not match.");
             return;
         }
 
@@ -83,12 +84,12 @@ public class SingUp {
             stmt.setString(6, mensaje);
             stmt.executeUpdate();
             // Mostrar mensaje de éxito
-            signupMessage.setText("Éxito Usuario registrado correctamente.");
+            setTxtMessage("Success user successfully registered.");
             // Limpiar los campos después del registro exitoso
             clear();
 
         } catch (Exception e) {
-            signupMessage.setText("Credenciales inválidas. Por favor, inténtelo de nuevo.");
+            setTxtMessage("Invalid credentials.");
             e.printStackTrace();
             clear();
         }
@@ -100,7 +101,7 @@ public class SingUp {
         return Pattern.compile(emailRegex).matcher(email).matches();
     }
 
-    public void clear(){
+    public void clear() {
         nameTextField.clear();
         lastNameTextField.clear();
         emailTextField.clear();
@@ -111,5 +112,11 @@ public class SingUp {
     // Método para validar que el nombre y apellido no contengan números
     private boolean isValidName(String name) {
         return !name.matches(".*\\d.*");
+    }
+
+    public void setTxtMessage(String message) {
+        txtMessage.setText(message);
+        MessageUpdater messageUpdater = new MessageUpdater();
+        messageUpdater.setTimeline(txtMessage);
     }
 }

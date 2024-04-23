@@ -10,7 +10,6 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.text.TextFlow?>
 
-<?import javafx.scene.control.Label?>
 <AnchorPane prefHeight="508.0" prefWidth="835.0" styleClass="root" stylesheets="@../styles/SignIn.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jala.university.todo.controllers.SignIn">
    <children>
       <AnchorPane prefHeight="525.0" prefWidth="360.0" styleClass="leftPane">
@@ -48,8 +47,7 @@
                   </Button>
                   <Text layoutX="78.0" layoutY="263.0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textField" text="Don't have an account?" />
                   <Text layoutX="138.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="titleText" text="Sign In" textAlignment="CENTER" />
-                  <Label fx:id="signingMessage" alignment="CENTER" layoutX="119.0" layoutY="231.0" prefHeight="303.0" prefWidth="171.0" textFill="#d00d0d" />
-                  <Text fx:id="txtMessage" fill="#b50000" layoutX="110.0" layoutY="294.0" strokeType="OUTSIDE" strokeWidth="0.0" textAlignment="CENTER" wrappingWidth="179.3984375" />
+                  <Text fx:id="txtMessage" fill="#b50000" layoutX="17.0" layoutY="298.0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="textField" textAlignment="CENTER" wrappingWidth="360.0" />
                </children>
             </AnchorPane>
          </children>
